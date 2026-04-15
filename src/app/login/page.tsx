@@ -1,6 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { signInWithEmail } from "@/actions/auth";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardDescription,
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { CircleAlertIcon } from "lucide-react";
 
 export default function LoginPage() {
+  const t = useTranslations("LoginPage");
   const [state, action, isPending] = useActionState(signInWithEmail, null);
   console.log(state);
 
@@ -23,7 +25,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center">
       <Card className="w-full max-w-xs">
         <CardHeader>
-          <CardTitle className="capitalize">wellcome back</CardTitle>
+          <CardTitle className="capitalize">wellcome back{t('welcome')}</CardTitle>
           <CardDescription className="first-letter:uppercase">
             enter your email and password to access your account.
           </CardDescription>

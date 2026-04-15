@@ -1,0 +1,8 @@
+{
+  "LoginPage": {
+    "welcome": "wellcome back"
+  },
+  "Dashboard": {
+    "hi": "Hello World!"
+  }
+}
