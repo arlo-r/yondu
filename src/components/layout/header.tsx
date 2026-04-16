@@ -1,6 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { Separator } from "@/components/ui/separator";
 import { LogoutButton } from "../auth/logout-button";
+import { ModeToggle } from "./mode-toggle";
 export function Header() {
   const t = useTranslations("Dashboard");
   return (
@@ -9,6 +11,8 @@ export function Header() {
         <div className="font-bold">Title</div>
         <div className="flex items-center gap-2">
           <LogoutButton />
+          <Separator orientation="vertical" />
+          <ModeToggle />
         </div>
       </div>
     </header>

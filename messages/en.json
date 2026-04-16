@@ -10,7 +10,8 @@
     "registerNotice": "Registration is restricted. Please contact your system administrator."
   },
   "Dashboard": {
-    "hi": "Hello World!"
+    "hi": "Hello World!",
+    "toggleTheme":"Toggle theme"
   },
   "Auth": {
     "filldata": "Please complete all required fields to proceed.",

@@ -3,7 +3,9 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { NextIntlClientProvider } from "next-intl";
+import { ThemeProvider } from "next-themes";
 import { Header } from "@/components/layout/header";
+
 const interHeading = Inter({ subsets: ["latin"], variable: "--font-heading" });
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -40,11 +42,14 @@ export default function RootLayout({
         inter.variable,
         interHeading.variable,
       )}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
-          <Header />
-          <main>{children}</main>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <Header />
+            <main className="py-4">{children}</main>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>
