@@ -4,7 +4,6 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { NextIntlClientProvider } from "next-intl";
 import { ThemeProvider } from "next-themes";
-import { Header } from "@/components/layout/header";
 
 const interHeading = Inter({ subsets: ["latin"], variable: "--font-heading" });
 
@@ -47,8 +46,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            <Header />
-            <main className="py-4">{children}</main>
+            {children}
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
