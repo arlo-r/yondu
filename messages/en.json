@@ -13,6 +13,7 @@
     "hi": "Hello World!"
   },
   "Auth": {
-    "filldata": "please complete all required fields to proceed."
+    "filldata": "Please complete all required fields to proceed.",
+    "logout":"Logout"
   }
 }
