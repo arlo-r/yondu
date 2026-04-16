@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import { signInWithEmail } from "@/actions/auth";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import {
   Card,
   CardDescription,
@@ -18,6 +19,8 @@ import { CircleAlertIcon } from "lucide-react";
 
 export default function LoginPage() {
   const t = useTranslations("LoginPage");
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next");
   const [state, action, isPending] = useActionState(signInWithEmail, null);
   console.log(state);
 
@@ -25,13 +28,16 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center">
       <Card className="w-full max-w-xs">
         <CardHeader>
-          <CardTitle className="capitalize">wellcome back{t('welcome')}</CardTitle>
+          <CardTitle className="capitalize">
+            wellcome back{t("welcome")}
+          </CardTitle>
           <CardDescription className="first-letter:uppercase">
             enter your email and password to access your account.
           </CardDescription>
         </CardHeader>
         <CardPanel>
           <Form className="max-w-64" action={action}>
+            <input type="hidden" name="next" value={next || ""} />
             <Field name="email">
               <FieldLabel className="capitalize">email</FieldLabel>
               <Input
