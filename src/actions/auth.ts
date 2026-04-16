@@ -1,14 +1,17 @@
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 export async function signInWithEmail(prev: unknown, loginData: FormData) {
   const client = await createClient();
   const next = loginData.get("next")?.toString();
   const email = loginData.get("email")?.toString();
   const password = loginData.get("password")?.toString();
+  const t = await getTranslations("Auth");
+
   if (!email || !password) {
-    return { error: "fill all data" };
+    return { error: t('filldata') };
   }
   const { data, error } = await client.auth.signInWithPassword({
     email,

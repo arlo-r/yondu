@@ -1,8 +1,18 @@
 {
   "LoginPage": {
-    "welcome": "wellcome back"
+    "welcome": "Welcome back",
+    "topInfo": "Enter your email and password to access your account.",
+    "email": "Email",
+    "invalidEmail": "Please enter a valid email address.",
+    "password": "Password",
+    "invalidPassword": "Please enter a valid password.",
+    "login": "Login",
+    "registerNotice": "Registration is restricted. Please contact your system administrator."
   },
   "Dashboard": {
     "hi": "Hello World!"
+  },
+  "Auth": {
+    "filldata": "please complete all required fields to proceed."
   }
 }
