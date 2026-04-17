@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Separator } from "@/components/ui/separator";
-import { LogoutButton } from "../auth/logout-button";
+import { LogoutButton } from "../shared/logout-button";
 import { ModeToggle } from "./mode-toggle";
 export function Header() {
   const t = useTranslations("Dashboard");

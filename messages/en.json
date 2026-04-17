@@ -16,5 +16,11 @@
   "Auth": {
     "filldata": "Please complete all required fields to proceed.",
     "logout":"Logout"
+  },
+  "uploader":{
+    "typeError":"Please upload a PDF file.",
+    "uploading":"Uploading resume...",
+    "dragHere":"Drag & drop your resume (PDF) here.",
+    "successful":"Resume uploaded successfully"
   }
 }
