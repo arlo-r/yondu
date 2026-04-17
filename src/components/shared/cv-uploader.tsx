@@ -33,8 +33,7 @@ export function CVUploader({
       if (user) {
         const fileExt = file.name.split(".").pop();
         const fileName = `${crypto.randomUUID()}.${fileExt}`;
-        // فایل در پوشه‌ای به نام ID کاربر ذخیره می‌شود
-        const filePath = `${user.id}/${fileName}`;
+        const filePath = `${user.id}/pending/${fileName}`;
 
         const { data, error } = await supabase.storage
           .from("cvs")
