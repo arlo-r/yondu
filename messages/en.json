@@ -11,16 +11,66 @@
   },
   "Dashboard": {
     "hi": "Hello World!",
-    "toggleTheme":"Toggle theme"
+    "toggleTheme": "Toggle theme"
   },
   "Auth": {
     "filldata": "Please complete all required fields to proceed.",
-    "logout":"Logout"
+    "logout": "Logout"
   },
-  "uploader":{
-    "typeError":"Please upload a PDF file.",
-    "uploading":"Uploading resume...",
-    "dragHere":"Drag & drop your resume (PDF) here.",
-    "successful":"Resume uploaded successfully"
+  "uploader": {
+    "typeError": "Please upload a PDF file.",
+    "uploading": "Uploading resume...",
+    "dragHere": "Drag & drop your resume (PDF) here.",
+    "successful": "Resume uploaded successfully"
+  },
+  "Resumes": {
+    "addResume": {
+      "titleLabel": "Resume Identifier",
+      "titlePlaceholder": "e.g. Senior Frontend Developer - 2026",
+      "footerNote": "Upload your resume for instant AI-powered career insights.",
+      "saveButton": "Save Analysis & Resume",
+      "cancelButton": "Discard Changes",
+      "cancelTitle": "Discard Analysis?",
+      "cancelDescription": "Are you sure? All AI-extracted insights and data will be lost. You'll need to re-upload and re-analyze your file.",
+      "cancelConfirm": "Discard Anyway",
+      "cancelDismiss": "Keep Reviewing"
+    },
+    "emptyState": {
+      "title": "No resumes found",
+      "description": "Upload your resume to get start.",
+      "action": "Add Resume"
+    },
+    "aiLoader": {
+      "title": "Analyzing Resume",
+      "info": "Artificial Intelligence is processing your data..."
+    },
+    "analyze": {
+      "aiInsights": "AI Insights",
+      "analysis": "Analysis",
+      "strengths": "Strengths",
+      "areasToImprove": "Areas to Improve",
+      "atsScore": "ATS Compatibility Score",
+      "scoreNotic": "This score is a guide. If you're above 70%, your resume is already in great shape don't over-optimize.",
+      "education": "Education",
+      "experience": "Work Experience",
+      "aiRecommendations": "AI Recommendations",
+      "skills": "Skills",
+      "hardSkills": "Hard Skills",
+      "softSkills": "Soft Skills",
+      "roles": "Roles",
+      "degrees": "Degrees",
+      "languages": "Languages",
+      "level": "Level",
+      "careerStability": "Career Path Stability",
+      "certifications": "Certifications"
+    },
+    "analysisError": {
+      "title": "Analysis Failed",
+      "description": "We couldn't process the document. Please ensure the file is valid and try again."
+    },
+    "saveError": {
+      "title": "Save Failed",
+      "description": "An error occurred while saving. Please check your connection and try again."
+    }
   }
 }
