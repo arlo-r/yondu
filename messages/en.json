@@ -75,7 +75,12 @@
   },
   "actions": {
     "errors": {
-      "unauthorized": "An unexpected error occurred"
+      "fetchError": "Failed to load records. Please refresh or try again later.",
+      "createError": "Could not save the information. Please check your input.",
+      "updateError": "Changes could not be saved.",
+      "deleteError": "Item could not be deleted.",
+      "unauthorized": "Please sign in to access this feature.",
+      "unexpectedError": "An unexpected error occurred. Our team has been notified."
     }
   }
 }

@@ -72,7 +72,7 @@ export async function addResume(rawData: {
 
     if (copyError) {
       console.error("Copy Error", copyError);
-      return { error: t("errors.unauthorized") };
+      return { error: t("errors.unexpectedError") };
     }
 
     const { error: removeError } = await supabase.storage
@@ -93,6 +93,44 @@ export async function addResume(rawData: {
     return { success: true };
   } catch (err) {
     console.error("Unexpected Error:", err);
-    return { error: t("errors.unauthorized") };
+    return { error: t("errors.unexpectedError") };
+  }
+}
+
+export async function getResumes(page: number = 1, pageSize: number = 16) {
+  const t = await getTranslations("actions");
+  try {
+    const { user, supabase } = await getSessionUser();
+
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
+
+    const {
+      data: resumes,
+      count,
+      error,
+    } = await supabase
+      .from("resume")
+      .select("*", { count: "exact" })
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .range(from, to);
+
+    if (error) {
+      console.error("Supabase Fetch Error:", error);
+      return { error: t("errors.fetchError") };
+    }
+
+    const totalCount = count || 0;
+
+    return {
+      resumes,
+      totalPages: Math.ceil(totalCount / pageSize),
+      currentPage: page,
+      totalCount,
+    };
+  } catch (error) {
+    console.error("Get Resumes Error:", error);
+    return { resumes: [], totalPages: 0, error: t("errors.fetchError") };
   }
 }
