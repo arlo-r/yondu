@@ -1,10 +1,9 @@
 "use server";
+import { getSessionUser } from "@/lib/auth-utils";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { ResumeAnalysisData } from "./analyze";
-import { Prisma } from "../../generated/prisma/browser";
 
 const ResumeAnalysisSchema = z
   .object({
@@ -41,7 +40,8 @@ const ResumeAnalysisSchema = z
       .default({ strengths: [], areas_to_improve: [] }),
 
     ai_recommendations: z.array(z.string()).default([]),
-  }).passthrough();
+  })
+  .passthrough();
 
 const ResumeSchema = z.object({
   name: z.string().min(3, "title must be between 3 to 50 chars").max(50),
@@ -53,12 +53,8 @@ export async function addResume(rawData: {
   fileUrl: string;
   analysis?: ResumeAnalysisData;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return { error: "Unauthorized" };
+  const t = await getTranslations("actions");
+  const { user, supabase } = await getSessionUser();
 
   const validated = ResumeSchema.safeParse(rawData);
   if (!validated.success) {
@@ -76,7 +72,7 @@ export async function addResume(rawData: {
 
     if (copyError) {
       console.error("Copy Error", copyError);
-      return { error: "Could not create resume" };
+      return { error: t("errors.unauthorized") };
     }
 
     const { error: removeError } = await supabase.storage
@@ -86,18 +82,17 @@ export async function addResume(rawData: {
     if (removeError) {
       console.error("Remove Error:", removeError);
     }
-
-    await prisma.resume.create({
-      data: {
-        name: validated.data.name,
-        analysis: validated.data.analysis as Prisma.InputJsonValue,
-        fileUrl: newPath,
-        userId: user.id,
-      },
+    await supabase.from("resume").insert({
+      name: validated.data.name,
+      analysis: validated.data.analysis,
+      file_url: newPath,
+      user_id: user.id,
     });
+
     revalidatePath("/resumes");
     return { success: true };
-  } catch {
-    return { error: "Could not create resume" };
+  } catch (err) {
+    console.error("Unexpected Error:", err);
+    return { error: t("errors.unauthorized") };
   }
 }

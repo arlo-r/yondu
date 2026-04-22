@@ -1,7 +1,7 @@
 "use server";
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { createClient } from "@/lib/supabase/server";
+import { getSessionUser } from "@/lib/auth-utils";
 
 export type ResumeAnalysisData = {
   candidate_name: string;
@@ -45,12 +45,8 @@ export async function analyzeResumeAction(filePath: string): Promise<{
   error?: string;
 }> {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const { user, supabase } = await getSessionUser();
 
-    if (!user) return { success: false, error: "Unauthorized" };
     const genAI = new GoogleGenerativeAI(process.env.AI_API_KEY!);
 
     const model = genAI.getGenerativeModel({

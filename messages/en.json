@@ -72,5 +72,10 @@
       "title": "Save Failed",
       "description": "An error occurred while saving. Please check your connection and try again."
     }
+  },
+  "actions": {
+    "errors": {
+      "unauthorized": "An unexpected error occurred"
+    }
   }
 }
