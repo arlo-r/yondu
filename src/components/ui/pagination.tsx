@@ -80,8 +80,11 @@ export function PaginationLink({
 
 export function PaginationPrevious({
   className,
+  text,
   ...props
-}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+}: React.ComponentProps<typeof PaginationLink> & {
+  text?: string;
+}): React.ReactElement {
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -90,15 +93,18 @@ export function PaginationPrevious({
       {...props}
     >
       <ChevronLeftIcon className="sm:-ms-1" />
-      <span className="max-sm:hidden">Previous</span>
+      <span className="max-sm:hidden">{text || "Previous"}</span>
     </PaginationLink>
   );
 }
 
 export function PaginationNext({
   className,
+  text,
   ...props
-}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+}: React.ComponentProps<typeof PaginationLink> & {
+  text?: string;
+}): React.ReactElement {
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -106,7 +112,7 @@ export function PaginationNext({
       size="default"
       {...props}
     >
-      <span className="max-sm:hidden">Next</span>
+      <span className="max-sm:hidden">{text || "Next"}</span>
       <ChevronRightIcon className="sm:-me-1" />
     </PaginationLink>
   );
