@@ -1,4 +1,10 @@
 {
+  "Shared": {
+    "pager": {
+      "next": "Next",
+      "previous": "Previous"
+    }
+  },
   "LoginPage": {
     "welcome": "Welcome back",
     "topInfo": "Enter your email and password to access your account.",
@@ -24,6 +30,11 @@
     "successful": "Resume uploaded successfully"
   },
   "Resumes": {
+    "header": {
+      "title": "Resume Collection",
+      "subtitle": "Create, edit, and keep track of your professional profiles",
+      "addNew": "Create New Resume"
+    },
     "addResume": {
       "titleLabel": "Resume Identifier",
       "titlePlaceholder": "e.g. Senior Frontend Developer - 2026",
@@ -36,8 +47,8 @@
       "cancelDismiss": "Keep Reviewing"
     },
     "emptyState": {
-      "title": "No resumes found",
-      "description": "Upload your resume to get start.",
+      "title": "No resumes yet",
+      "description": "Add your first resume to get started. Your resumes will appear here once you've created them.",
       "action": "Add Resume"
     },
     "aiLoader": {
@@ -71,6 +82,22 @@
     "saveError": {
       "title": "Save Failed",
       "description": "An error occurred while saving. Please check your connection and try again."
+    },
+    "tooltips": {
+      "view": "Review resume",
+      "download": "Download PDF",
+      "remove": "Remove resume"
+    },
+    "deleteModal": {
+      "title": "Delete resume",
+      "description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "actions": {
+      "view": "View resume",
+      "download": "Download resume",
+      "delete": "Delete resume"
     }
   },
   "actions": {
