@@ -6,7 +6,7 @@ interface StabilityInsightProps {
 }
 
 export function StabilityInsight({ stability }: StabilityInsightProps) {
-  const t = useTranslations("Resumes.analyze");
+  const t = useTranslations("Pages.addResumePage.analyze");
 
   const isPositive =
     !stability.toLowerCase().includes("gap") &&

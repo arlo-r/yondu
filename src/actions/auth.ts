@@ -8,7 +8,7 @@ export async function signInWithEmail(prev: unknown, loginData: FormData) {
   const next = loginData.get("next")?.toString();
   const email = loginData.get("email")?.toString();
   const password = loginData.get("password")?.toString();
-  const t = await getTranslations("Auth");
+  const t = await getTranslations("Common.auth");
 
   if (!email || !password) {
     return { error: t('filldata') };

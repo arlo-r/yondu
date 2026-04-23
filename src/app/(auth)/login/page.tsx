@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { CircleAlertIcon } from "lucide-react";
 
 export default function LoginPage() {
-  const t = useTranslations("LoginPage");
+  const t = useTranslations("Pages.loginPage");
   const searchParams = useSearchParams();
   const next = searchParams.get("next");
   const [state, action, isPending] = useActionState(signInWithEmail, null);

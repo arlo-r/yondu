@@ -16,7 +16,7 @@ export function ResumeItem({
   onDownload: (id: string) => void;
   onShow: (id: string) => void;
 }) {
-  const t = useTranslations("Resumes");
+  const t = useTranslations("Pages.resumesPage");
 
   return (
     <div className="group flex items-center justify-between rounded-xl border border-border bg-card p-4 transition-all hover:border-foreground/20 hover:shadow-sm">

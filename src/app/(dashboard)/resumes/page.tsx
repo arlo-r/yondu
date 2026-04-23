@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,19 +9,24 @@ import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { toastManager } from "@/components/ui/toast";
 
 export default function ResumePage() {
-  const t = useTranslations();
+  const t = useTranslations("Pages.resumesPage");
+  const tc = useTranslations("Common");
+
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
 
   const currentPage = Number(searchParams.get("page")) || 1;
   const { data, isLoading, isError } = useResumes(currentPage);
-  if (isError) {
-    toastManager.add({
-      description: t("Actions.errors.fetchError"),
-      type: "error",
-    });
-  }
+  
+  useEffect(() => {
+    if (isError) {
+      toastManager.add({
+        description: tc("errors.fetchError"),
+        type: "error",
+      });
+    }
+  }, [isError, tc]);
 
   const handleRemove = (id: string) => {
     // Implement remove logic
@@ -44,15 +50,15 @@ export default function ResumePage() {
       <header className="mb-8 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            {t("Resumes.header.title")}
+            {t("header.title")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t("Resumes.header.subtitle")}
+            {t("header.subtitle")}
           </p>
         </div>
         <Button className="gap-2" onClick={() => router.push("/resumes/add")}>
           <Plus className="size-4" />
-          <span className="hidden sm:inline">{t("Resumes.header.addNew")}</span>
+          <span className="hidden sm:inline">{t("header.addNew")}</span>
         </Button>
       </header>
       <ResumeList

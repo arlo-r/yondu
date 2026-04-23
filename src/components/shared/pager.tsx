@@ -18,7 +18,7 @@ export function Pager({
   totalPages: number;
   onPageChange: (page: number) => void;
 }) {
-  const t = useTranslations("Shared");
+  const t = useTranslations("Common.pager");
   if (totalPages <= 1) return null;
   const getPageNumbers = () => {
     const pages: (number | "ellipsis")[] = [];
@@ -56,7 +56,7 @@ export function Pager({
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            text={t("pager.previous")}
+            text={t("previous")}
             href="#"
             onClick={(e) => {
               e.preventDefault();
@@ -92,7 +92,7 @@ export function Pager({
         )}
         <PaginationItem>
           <PaginationNext
-            text={t("pager.next")}
+            text={t("next")}
             href="#"
             onClick={(e) => {
               e.preventDefault();

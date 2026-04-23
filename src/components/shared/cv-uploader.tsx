@@ -11,7 +11,7 @@ interface CVUploaderProps {
 }
 
 export function CVUploader({ onUploadComplete, className }: CVUploaderProps) {
-  const t = useTranslations("uploader");
+  const t = useTranslations("Common.uploader");
   const [isDragging, setIsDragging] = useState(false);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");

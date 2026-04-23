@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+
 export async function getSessionUser() {
-  const t = await getTranslations("actions");
+  const t = await getTranslations("Common.errors");
   const supabase = await createClient();
   const {
     data: { user },
@@ -9,7 +10,7 @@ export async function getSessionUser() {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    throw new Error(t("errors.unauthorized"));
+    throw new Error(t("unauthorized"));
   }
 
   return { user, supabase };

@@ -1,41 +1,45 @@
 {
-  "Shared": {
+  "Common": {
     "pager": {
       "next": "Next",
       "previous": "Previous"
+    },
+    "uploader": {
+      "typeError": "Please upload a PDF file.",
+      "uploading": "Uploading resume...",
+      "dragHere": "Drag & drop your resume (PDF) here.",
+      "successful": "Resume uploaded successfully"
+    },
+    "auth": {
+      "filldata": "Please complete all required fields to proceed.",
+      "logout": "Logout"
+    },
+    "errors": {
+      "fetchError": "Failed to load records. Please refresh or try again later.",
+      "createError": "Could not save the information. Please check your input.",
+      "updateError": "Changes could not be saved.",
+      "deleteError": "Item could not be deleted.",
+      "unauthorized": "Please sign in to access this feature.",
+      "unexpectedError": "An unexpected error occurred. Our team has been notified.",
+      "aiAnalysisError": "An error occurred while processing the AI analysis."
     }
   },
-  "LoginPage": {
-    "welcome": "Welcome back",
-    "topInfo": "Enter your email and password to access your account.",
-    "email": "Email",
-    "invalidEmail": "Please enter a valid email address.",
-    "password": "Password",
-    "invalidPassword": "Please enter a valid password.",
-    "login": "Login",
-    "registerNotice": "Registration is restricted. Please contact your system administrator."
-  },
-  "Dashboard": {
-    "hi": "Hello World!",
-    "toggleTheme": "Toggle theme"
-  },
-  "Auth": {
-    "filldata": "Please complete all required fields to proceed.",
-    "logout": "Logout"
-  },
-  "uploader": {
-    "typeError": "Please upload a PDF file.",
-    "uploading": "Uploading resume...",
-    "dragHere": "Drag & drop your resume (PDF) here.",
-    "successful": "Resume uploaded successfully"
-  },
-  "Resumes": {
-    "header": {
-      "title": "Resume Collection",
-      "subtitle": "Create, edit, and keep track of your professional profiles",
-      "addNew": "Create New Resume"
+  "Pages": {
+    "loginPage": {
+      "welcome": "Welcome back",
+      "topInfo": "Enter your email and password to access your account.",
+      "email": "Email",
+      "invalidEmail": "Please enter a valid email address.",
+      "password": "Password",
+      "invalidPassword": "Please enter a valid password.",
+      "login": "Login",
+      "registerNotice": "Registration is restricted. Please contact your system administrator."
     },
-    "addResume": {
+    "dashboard": {
+      "hi": "Hello World!",
+      "toggleTheme": "Toggle theme"
+    },
+    "addResumePage": {
       "titleLabel": "Resume Identifier",
       "titlePlaceholder": "e.g. Senior Frontend Developer - 2026",
       "footerNote": "Upload your resume for instant AI-powered career insights.",
@@ -44,70 +48,59 @@
       "cancelTitle": "Discard Analysis?",
       "cancelDescription": "Are you sure? All AI-extracted insights and data will be lost. You'll need to re-upload and re-analyze your file.",
       "cancelConfirm": "Discard Anyway",
-      "cancelDismiss": "Keep Reviewing"
+      "cancelDismiss": "Keep Reviewing",
+      "aiLoader": {
+        "title": "Analyzing Resume",
+        "info": "Artificial Intelligence is processing your data..."
+      },
+      "analyze": {
+        "aiInsights": "AI Insights",
+        "analysis": "Analysis",
+        "strengths": "Strengths",
+        "areasToImprove": "Areas to Improve",
+        "atsScore": "ATS Compatibility Score",
+        "scoreNotic": "This score is a guide. If you're above 70%, your resume is already in great shape don't over-optimize.",
+        "education": "Education",
+        "experience": "Work Experience",
+        "aiRecommendations": "AI Recommendations",
+        "skills": "Skills",
+        "hardSkills": "Hard Skills",
+        "softSkills": "Soft Skills",
+        "roles": "Roles",
+        "degrees": "Degrees",
+        "languages": "Languages",
+        "level": "Level",
+        "careerStability": "Career Path Stability",
+        "certifications": "Certifications"
+      }
     },
-    "emptyState": {
-      "title": "No resumes yet",
-      "description": "Add your first resume to get started. Your resumes will appear here once you've created them.",
-      "action": "Add Resume"
-    },
-    "aiLoader": {
-      "title": "Analyzing Resume",
-      "info": "Artificial Intelligence is processing your data..."
-    },
-    "analyze": {
-      "aiInsights": "AI Insights",
-      "analysis": "Analysis",
-      "strengths": "Strengths",
-      "areasToImprove": "Areas to Improve",
-      "atsScore": "ATS Compatibility Score",
-      "scoreNotic": "This score is a guide. If you're above 70%, your resume is already in great shape don't over-optimize.",
-      "education": "Education",
-      "experience": "Work Experience",
-      "aiRecommendations": "AI Recommendations",
-      "skills": "Skills",
-      "hardSkills": "Hard Skills",
-      "softSkills": "Soft Skills",
-      "roles": "Roles",
-      "degrees": "Degrees",
-      "languages": "Languages",
-      "level": "Level",
-      "careerStability": "Career Path Stability",
-      "certifications": "Certifications"
-    },
-    "analysisError": {
-      "title": "Analysis Failed",
-      "description": "We couldn't process the document. Please ensure the file is valid and try again."
-    },
-    "saveError": {
-      "title": "Save Failed",
-      "description": "An error occurred while saving. Please check your connection and try again."
-    },
-    "tooltips": {
-      "view": "Review resume",
-      "download": "Download PDF",
-      "remove": "Remove resume"
-    },
-    "deleteModal": {
-      "title": "Delete resume",
-      "description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
-      "cancel": "Cancel",
-      "confirm": "Delete"
-    },
-    "actions": {
-      "view": "View resume",
-      "download": "Download resume",
-      "delete": "Delete resume"
-    }
-  },
-  "actions": {
-    "errors": {
-      "fetchError": "Failed to load records. Please refresh or try again later.",
-      "createError": "Could not save the information. Please check your input.",
-      "updateError": "Changes could not be saved.",
-      "deleteError": "Item could not be deleted.",
-      "unauthorized": "Please sign in to access this feature.",
-      "unexpectedError": "An unexpected error occurred. Our team has been notified."
+    "resumesPage": {
+      "header": {
+        "title": "Resume Collection",
+        "subtitle": "Create, edit, and keep track of your professional profiles",
+        "addNew": "Create New Resume"
+      },
+      "emptyState": {
+        "title": "No resumes yet",
+        "description": "Add your first resume to get started. Your resumes will appear here once you've created them.",
+        "action": "Add Resume"
+      },
+      "tooltips": {
+        "view": "Review resume",
+        "download": "Download PDF",
+        "remove": "Remove resume"
+      },
+      "deleteModal": {
+        "title": "Delete resume",
+        "description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "actions": {
+        "view": "View resume",
+        "download": "Download resume",
+        "delete": "Delete resume"
+      }
     }
   }
 }

@@ -8,7 +8,7 @@ interface ATSScoreCardProps {
 }
 
 export function ATSScoreCard({ score }: ATSScoreCardProps) {
-  const t = useTranslations("Resumes.analyze");
+  const t = useTranslations("Pages.addResumePage.analyze");
 
   const scoreColor =
     score >= 80

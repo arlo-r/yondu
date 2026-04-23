@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { ResumeAnalysisData } from "./analyze";
-
 const ResumeAnalysisSchema = z
   .object({
     candidate_name: z.string().default("Unknown"),
@@ -53,8 +52,8 @@ export async function addResume(rawData: {
   fileUrl: string;
   analysis?: ResumeAnalysisData;
 }) {
-  const t = await getTranslations("actions");
   const { user, supabase } = await getSessionUser();
+  const t = await getTranslations("Common.errors");
 
   const validated = ResumeSchema.safeParse(rawData);
   if (!validated.success) {
@@ -72,7 +71,7 @@ export async function addResume(rawData: {
 
     if (copyError) {
       console.error("Copy Error", copyError);
-      return { error: t("errors.unexpectedError") };
+      return { error: t("unexpectedError") };
     }
 
     const { error: removeError } = await supabase.storage
@@ -93,12 +92,12 @@ export async function addResume(rawData: {
     return { success: true };
   } catch (err) {
     console.error("Unexpected Error:", err);
-    return { error: t("errors.unexpectedError") };
+    return { error: t("unexpectedError") };
   }
 }
 
 export async function getResumes(page: number = 1, pageSize: number = 16) {
-  const t = await getTranslations("actions");
+  const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();
 
@@ -118,7 +117,7 @@ export async function getResumes(page: number = 1, pageSize: number = 16) {
 
     if (error) {
       console.error("Supabase Fetch Error:", error);
-      return { error: t("errors.fetchError") };
+      return { error: t("fetchError") };
     }
 
     const totalCount = count || 0;
@@ -131,6 +130,6 @@ export async function getResumes(page: number = 1, pageSize: number = 16) {
     };
   } catch (error) {
     console.error("Get Resumes Error:", error);
-    return { resumes: [], totalPages: 0, error: t("errors.fetchError") };
+    return { resumes: [], totalPages: 0, error: t("fetchError") };
   }
 }

@@ -9,7 +9,7 @@ interface RecommendationsCardProps {
 export function RecommendationsCard({
   recommendations,
 }: RecommendationsCardProps) {
-  const t = useTranslations("Resumes.analyze");
+  const t = useTranslations("Pages.addResumePage.analyze");
 
   return (
     <Card className="overflow-hidden border-border/40 bg-linear-to-b from-card to-card/50 shadow-sm">

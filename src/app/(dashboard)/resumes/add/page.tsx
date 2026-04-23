@@ -15,7 +15,8 @@ import { Footer } from "./_components/footer";
 import { toastManager } from "@/components/ui/toast";
 
 export default function AddResumePage() {
-  const t = useTranslations("Resumes");
+  const t = useTranslations("Pages.addResumePage");
+  const tc = useTranslations("Common");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [insights, setInsights] = useState<undefined | ResumeAnalysisData>(
@@ -38,8 +39,7 @@ export default function AddResumePage() {
     } else {
       setAIThinking(false);
       toastManager.add({
-        title: t("analysisError.title"),
-        description: t("analysisError.description"),
+        description: tc("errors.aiAnalysisError"),
         type: "error",
       });
     }
@@ -55,8 +55,7 @@ export default function AddResumePage() {
 
       if (result?.error) {
         toastManager.add({
-          title: t("saveError.title"),
-          description: t("saveError.description"),
+          description: tc("errors.createError"),
           type: "error",
         });
       } else {
@@ -72,13 +71,13 @@ export default function AddResumePage() {
           <div className="grid gap-4">
             <div className="space-y-2">
               <Label htmlFor="title" className="text-sm font-medium">
-                {t("addResume.titleLabel")}
+                {t("titleLabel")}
               </Label>
               <Input
                 id="title"
                 value={resumeTitle}
                 onChange={(e) => setResumeTitle(e.target.value)}
-                placeholder={t("addResume.titlePlaceholder")}
+                placeholder={t("titlePlaceholder")}
                 type="text"
                 className="bg-background/50"
               />

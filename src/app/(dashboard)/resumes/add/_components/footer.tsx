@@ -23,13 +23,13 @@ export function Footer({
   status: boolean;
   loading: boolean;
 }) {
-  const t = useTranslations("Resumes");
+  const t = useTranslations("Pages.addResumePage");
   return (
     <div className="fixed bottom-0 left-0 right-0 border-t bg-background/80 backdrop-blur-md p-4 z-50">
       <div className="container mx-auto flex justify-between items-center">
         <p className="hidden sm:flex gap-2 text-muted-foreground text-xs items-center">
           <CircleAlertIcon className="size-3 shrink-0 text-primary/60" />
-          {t("addResume.footerNote")}
+          {t("footerNote")}
         </p>
 
         <div className="flex gap-3 w-full sm:w-auto">
@@ -37,26 +37,26 @@ export function Footer({
             <AlertDialogTrigger
               render={<Button variant="destructive-outline" />}
             >
-              {t("addResume.cancelButton")}
+              {t("cancelButton")}
             </AlertDialogTrigger>
             <AlertDialogPopup>
               <AlertDialogHeader>
                 <AlertDialogTitle>
-                  {t("addResume.cancelTitle")}
+                  {t("cancelTitle")}
                 </AlertDialogTitle>
                 <AlertDialogDescription>
-                  {t("addResume.cancelDescription")}
+                  {t("cancelDescription")}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogClose render={<Button variant="ghost" />}>
-                  {t("addResume.cancelDismiss")}
+                  {t("cancelDismiss")}
                 </AlertDialogClose>
                 <AlertDialogClose
                   onClick={cancelAction}
                   render={<Button variant="destructive" />}
                 >
-                  {t("addResume.cancelConfirm")}
+                  {t("cancelConfirm")}
                 </AlertDialogClose>
               </AlertDialogFooter>
             </AlertDialogPopup>
@@ -68,7 +68,7 @@ export function Footer({
             disabled={status}
           >
             <Save className="mr-2 h-4 w-4" />
-            {t("addResume.saveButton")}
+            {t("saveButton")}
           </Button>
         </div>
       </div>

@@ -33,7 +33,7 @@ export function ResumeList({
   onDownload,
   onShow,
 }: ResumeListProps) {
-  const t = useTranslations("Resumes");
+  const t = useTranslations("Pages.resumesPage");
   const router = useRouter();
 
   if (isLoading) {

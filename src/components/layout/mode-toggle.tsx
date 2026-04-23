@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Pages.dashboard");
 
   React.useEffect(() => {
     setMounted(true);
