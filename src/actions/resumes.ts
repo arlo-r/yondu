@@ -84,7 +84,7 @@ export async function addResume(rawData: {
     await supabase.from("resume").insert({
       name: validated.data.name,
       analysis: validated.data.analysis,
-      file_url: newPath,
+      file_name: fileName,
       user_id: user.id,
     });
 
@@ -128,8 +128,45 @@ export async function getResumes(page: number = 1, pageSize: number = 16) {
       currentPage: page,
       totalCount,
     };
-  } catch (error) {
-    console.error("Get Resumes Error:", error);
-    return { resumes: [], totalPages: 0, error: t("fetchError") };
+  } catch (err) {
+    console.error("Unexpected Error:", err);
+    return { resumes: [], totalPages: 0, error: t("unexpectedError") };
+  }
+}
+
+export async function removeResumes(id: string) {
+  const t = await getTranslations("Common.errors");
+  try {
+    const { user, supabase } = await getSessionUser();
+
+    const { data: resume } = await supabase
+      .from("resume")
+      .select("file_name")
+      .eq("user_id", user.id)
+      .eq("id", id)
+      .single();
+    const { error } = await supabase
+      .from("resume")
+      .delete()
+      .eq("user_id", user.id)
+      .eq("id", id);
+
+    if (error) {
+      console.error("Delete Record Error:", error);
+      return { error: t("deleteError") };
+    }
+    const { error: removeError } = await supabase.storage
+      .from("cvs")
+      .remove([`${user.id}/pending/${resume?.file_name}`]);
+
+    if (removeError) {
+      console.error("Remove Error:", removeError);
+    }
+    return {
+      message: "success",
+    };
+  } catch (err) {
+    console.error("Unexpected Error:", err);
+    return { error: t("unexpectedError") };
   }
 }
