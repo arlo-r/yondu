@@ -15,6 +15,7 @@ export interface Resume {
 interface ResumeListProps {
   resumes: Resume[];
   isLoading?: boolean;
+  deletingResumeId: string | null;
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
@@ -28,6 +29,7 @@ export function ResumeList({
   isLoading = false,
   currentPage,
   totalPages,
+  deletingResumeId,
   onPageChange,
   onRemove,
   onDownload,
@@ -53,13 +55,14 @@ export function ResumeList({
       />
     );
   }
-  
+
   return (
     <div>
       <div className="space-y-3">
         {resumes.map((resume) => (
           <ResumeItem
             key={resume.id}
+            actionDisable={deletingResumeId==resume.id}
             resume={resume}
             onRemove={onRemove}
             onDownload={onDownload}

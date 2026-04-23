@@ -22,6 +22,11 @@
       "unauthorized": "Please sign in to access this feature.",
       "unexpectedError": "An unexpected error occurred. Our team has been notified.",
       "aiAnalysisError": "An error occurred while processing the AI analysis."
+    },
+    "success": {
+      "deleted": "Deleted successfully",
+      "saved": "Changes saved successfully",
+      "uploaded": "File uploaded successfully"
     }
   },
   "Pages": {

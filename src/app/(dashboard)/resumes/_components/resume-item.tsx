@@ -10,11 +10,13 @@ export function ResumeItem({
   onRemove,
   onDownload,
   onShow,
+  actionDisable
 }: {
   resume: Resume;
   onRemove: (id: string) => void;
   onDownload: (id: string) => void;
   onShow: (id: string) => void;
+  actionDisable:boolean
 }) {
   const t = useTranslations("Pages.resumesPage");
 
@@ -49,6 +51,7 @@ export function ResumeItem({
                 size="icon-sm"
                 onClick={() => onShow(resume.id)}
                 aria-label={t("actions.view")}
+                disabled={actionDisable}
               >
                 <Eye className="size-4" />
               </Button>
@@ -65,6 +68,7 @@ export function ResumeItem({
                 size="icon-sm"
                 onClick={() => onDownload(resume.id)}
                 aria-label={t("actions.download")}
+                disabled={actionDisable}
               >
                 <Download className="size-4" />
               </Button>

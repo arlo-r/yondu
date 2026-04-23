@@ -18,6 +18,7 @@ interface ConfirmModalProps {
   cancelText: string;
   confirmText: string;
   onConfirm: () => void;
+  disable?: boolean;
 }
 
 export function ConfirmModal({
@@ -27,10 +28,13 @@ export function ConfirmModal({
   cancelText,
   confirmText,
   onConfirm,
+  disable,
 }: ConfirmModalProps) {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="destructive-outline" />}>
+      <AlertDialogTrigger
+        render={<Button variant="destructive-outline" disabled={disable} />}
+      >
         {trigger}
       </AlertDialogTrigger>
       <AlertDialogPopup>

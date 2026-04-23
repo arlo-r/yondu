@@ -134,7 +134,7 @@ export async function getResumes(page: number = 1, pageSize: number = 16) {
   }
 }
 
-export async function removeResumes(id: string) {
+export async function removeResume(id: string) {
   const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();

@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResumeList } from "./_components/resume-list";
 import { useResumes } from "@/hooks/queries/use-resumes";
+import { useRemoveResume } from "@/hooks/queries/use-remove-resume";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { toastManager } from "@/components/ui/toast";
 
@@ -18,7 +19,8 @@ export default function ResumePage() {
 
   const currentPage = Number(searchParams.get("page")) || 1;
   const { data, isLoading, isError } = useResumes(currentPage);
-  
+  const { mutate: deleteResume, isPending: isDeleting,variables: deletingId } = useRemoveResume();
+
   useEffect(() => {
     if (isError) {
       toastManager.add({
@@ -28,9 +30,6 @@ export default function ResumePage() {
     }
   }, [isError, tc]);
 
-  const handleRemove = (id: string) => {
-    // Implement remove logic
-  };
 
   const handleDownload = (id: string) => {
     // Implement download logic
@@ -67,7 +66,8 @@ export default function ResumePage() {
         currentPage={data?.currentPage || currentPage}
         totalPages={data?.totalPages || 0}
         onPageChange={handlePageChange}
-        onRemove={handleRemove}
+        onRemove={deleteResume}
+        deletingResumeId={isDeleting ? deletingId : null}
         onDownload={handleDownload}
         onShow={handleShow}
       />
