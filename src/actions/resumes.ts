@@ -44,12 +44,12 @@ const ResumeAnalysisSchema = z
 
 const ResumeSchema = z.object({
   name: z.string().min(3, "title must be between 3 to 50 chars").max(50),
-  fileUrl: z.string(),
+  file_name: z.string(),
   analysis: ResumeAnalysisSchema,
 });
 export async function addResume(rawData: {
   name: string;
-  fileUrl: string;
+  file_name: string;
   analysis?: ResumeAnalysisData;
 }) {
   const { user, supabase } = await getSessionUser();
@@ -61,7 +61,7 @@ export async function addResume(rawData: {
   }
 
   try {
-    const fileName = validated.data.fileUrl;
+    const fileName = validated.data.file_name;
     const oldPath = `${user.id}/pending/${fileName}`;
     const newPath = `${user.id}/processed/${fileName}`;
 

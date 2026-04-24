@@ -49,7 +49,7 @@ export default function AddResumePage() {
     mutate(
       {
         name: resumeTitle,
-        fileUrl: filePath,
+        file_name: filePath,
         analysis: insights,
       },
       {

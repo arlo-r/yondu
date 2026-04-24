@@ -11,7 +11,7 @@ export function useAddResume() {
   return useMutation({
     mutationFn: async (data: {
       name: string;
-      fileUrl: string;
+      file_name: string;
       analysis?: ResumeAnalysisData;
     }) => {
       const result = await addResume(data);
