@@ -9,24 +9,16 @@ export function useRemoveResume() {
 
   return useMutation({
     mutationFn: (id: string) => removeResume(id),
-    
-    onSuccess: (result) => {
-      if (result.message === "success") {
-        queryClient.invalidateQueries({ queryKey: ["resumes"] });
-        
-        toastManager.add({
-          description: tc("success.deleted"), 
-          type: "success",
-        });
-      } else {
-        toastManager.add({
-          description: result.error || tc("errors.deleteError"),
-          type: "error",
-        });
-      }
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["resumes"] });
+
+      toastManager.add({
+        description: tc("success.deleted"),
+        type: "success",
+      });
     },
-    onError: (err) => {
-      console.error("Mutation Error:", err);
+    onError: () => {
       toastManager.add({
         description: tc("errors.unexpectedError"),
         type: "error",

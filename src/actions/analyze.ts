@@ -2,7 +2,6 @@
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { getSessionUser } from "@/lib/auth-utils";
-
 export type ResumeAnalysisData = {
   candidate_name: string;
   detected_role: string;

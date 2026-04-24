@@ -81,12 +81,16 @@ export async function addResume(rawData: {
     if (removeError) {
       console.error("Remove Error:", removeError);
     }
-    await supabase.from("resume").insert({
+    const { error: dbError } = await supabase.from("resume").insert({
       name: validated.data.name,
       analysis: validated.data.analysis,
       file_name: fileName,
       user_id: user.id,
     });
+
+    if (dbError) {
+      throw dbError;
+    }
 
     revalidatePath("/resumes");
     return { success: true };

@@ -26,6 +26,7 @@
     "success": {
       "deleted": "Deleted successfully",
       "saved": "Changes saved successfully",
+      "created": "Item created successfully",
       "uploaded": "File uploaded successfully"
     }
   },
