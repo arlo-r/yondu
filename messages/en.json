@@ -21,7 +21,10 @@
       "deleteError": "Item could not be deleted.",
       "unauthorized": "Please sign in to access this feature.",
       "unexpectedError": "An unexpected error occurred. Our team has been notified.",
-      "aiAnalysisError": "An error occurred while processing the AI analysis."
+      "aiAnalysisError": "An error occurred while processing the AI analysis.",
+      "defaultTitle": "Something went wrong",
+      "defaultMessage": "An unexpected error occurred. Please try again.",
+      "retryButton": "Try again"
     },
     "success": {
       "deleted": "Deleted successfully",
