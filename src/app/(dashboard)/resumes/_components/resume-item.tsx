@@ -4,19 +4,16 @@ import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/shared/confirm-modal";
 import { Resume } from "./resume-list";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip";
+import Link from "next/link";
 
 export function ResumeItem({
   resume,
   onRemove,
-  onDownload,
-  onShow,
-  actionDisable
+  actionDisable,
 }: {
   resume: Resume;
   onRemove: (id: string) => void;
-  onDownload: (id: string) => void;
-  onShow: (id: string) => void;
-  actionDisable:boolean
+  actionDisable: boolean;
 }) {
   const t = useTranslations("Pages.resumesPage");
 
@@ -49,7 +46,7 @@ export function ResumeItem({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                onClick={() => onShow(resume.id)}
+                render={<Link href={`/resumes/${resume.id}`} />}
                 aria-label={t("actions.view")}
                 disabled={actionDisable}
               >
@@ -58,23 +55,6 @@ export function ResumeItem({
             }
           />
           <TooltipPopup>{t("tooltips.view")}</TooltipPopup>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => onDownload(resume.id)}
-                aria-label={t("actions.download")}
-                disabled={actionDisable}
-              >
-                <Download className="size-4" />
-              </Button>
-            }
-          />
-          <TooltipPopup>{t("tooltips.download")}</TooltipPopup>
         </Tooltip>
 
         <Tooltip>

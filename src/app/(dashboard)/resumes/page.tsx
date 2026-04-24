@@ -8,7 +8,6 @@ import { useResumes } from "@/hooks/queries/use-resumes";
 import { useRemoveResume } from "@/hooks/queries/use-remove-resume";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { toastManager } from "@/components/ui/toast";
-
 export default function ResumePage() {
   const t = useTranslations("Pages.resumesPage");
   const tc = useTranslations("Common");
@@ -19,7 +18,11 @@ export default function ResumePage() {
 
   const currentPage = Number(searchParams.get("page")) || 1;
   const { data, isLoading, isError } = useResumes(currentPage);
-  const { mutate: deleteResume, isPending: isDeleting,variables: deletingId } = useRemoveResume();
+  const {
+    mutate: deleteResume,
+    isPending: isDeleting,
+    variables: deletingId,
+  } = useRemoveResume();
 
   useEffect(() => {
     if (isError) {
@@ -29,15 +32,6 @@ export default function ResumePage() {
       });
     }
   }, [isError, tc]);
-
-
-  const handleDownload = (id: string) => {
-    // Implement download logic
-  };
-
-  const handleShow = (id: string) => {
-    // Implement show/preview logic
-  };
 
   const handlePageChange = (newPage: number) => {
     const params = new URLSearchParams(searchParams);
@@ -61,15 +55,13 @@ export default function ResumePage() {
         </Button>
       </header>
       <ResumeList
-        resumes={data?.resumes || []}
+        resumes={data?.data?.resumes || []}
         isLoading={isLoading}
-        currentPage={data?.currentPage || currentPage}
-        totalPages={data?.totalPages || 0}
+        currentPage={data?.data?.currentPage || currentPage}
+        totalPages={data?.data?.totalPages || 0}
         onPageChange={handlePageChange}
         onRemove={deleteResume}
         deletingResumeId={isDeleting ? deletingId : null}
-        onDownload={handleDownload}
-        onShow={handleShow}
       />
     </>
   );

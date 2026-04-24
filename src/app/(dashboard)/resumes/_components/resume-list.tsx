@@ -20,8 +20,6 @@ interface ResumeListProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   onRemove: (id: string) => void;
-  onDownload: (id: string) => void;
-  onShow: (id: string) => void;
 }
 
 export function ResumeList({
@@ -32,8 +30,6 @@ export function ResumeList({
   deletingResumeId,
   onPageChange,
   onRemove,
-  onDownload,
-  onShow,
 }: ResumeListProps) {
   const t = useTranslations("Pages.resumesPage");
   const router = useRouter();
@@ -65,8 +61,6 @@ export function ResumeList({
             actionDisable={deletingResumeId==resume.id}
             resume={resume}
             onRemove={onRemove}
-            onDownload={onDownload}
-            onShow={onShow}
           />
         ))}
       </div>

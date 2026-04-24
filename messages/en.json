@@ -118,6 +118,16 @@
         "download": "Download resume",
         "delete": "Delete resume"
       }
+    },
+    "resumePage": {
+      "downloadCard": {
+        "title": "Download Resume File",
+        "fileType": "PDF (Ready for download)"
+      },
+      "footer": {
+        "note": "Reviewing resume analysis and details.",
+        "backButton": "Back to List"
+      }
     }
   }
 }
