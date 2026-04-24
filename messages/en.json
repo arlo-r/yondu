@@ -31,6 +31,9 @@
         "backLabel": "Go back home"
       }
     },
+    "loading": {
+      "defaultMessage": "Loading information..."
+    },
     "success": {
       "deleted": "Deleted successfully",
       "saved": "Changes saved successfully",
