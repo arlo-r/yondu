@@ -1,5 +1,9 @@
 {
   "Common": {
+    "header": {
+      "resumes": "Resumes",
+      "jobs": "Jobs"
+    },
     "pager": {
       "next": "Next",
       "previous": "Previous"
