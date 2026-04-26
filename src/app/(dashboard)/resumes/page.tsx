@@ -2,12 +2,13 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ResumeList } from "./_components/resume-list";
 import { useResumes } from "@/hooks/queries/use-resumes";
 import { useRemoveResume } from "@/hooks/queries/use-remove-resume";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { toastManager } from "@/components/ui/toast";
+import { PageHeader } from "@/components/shared/page-header";
+import Link from "next/link";
 export default function ResumePage() {
   const t = useTranslations("Pages.resumesPage");
   const tc = useTranslations("Common");
@@ -40,20 +41,16 @@ export default function ResumePage() {
   };
   return (
     <>
-      <header className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            {t("header.title")}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("header.subtitle")}
-          </p>
-        </div>
-        <Button className="gap-2" onClick={() => router.push("/resumes/add")}>
-          <Plus className="size-4" />
-          <span className="hidden sm:inline">{t("header.addNew")}</span>
-        </Button>
-      </header>
+      <PageHeader
+        title={t("header.title")}
+        subtitle={t("header.subtitle")}
+        actionLink={
+          <Link href="/resumes/add">
+            <Plus className="size-4" />
+            <span className="hidden sm:inline">{t("header.addNew")}</span>
+          </Link>
+        }
+      />
       <ResumeList
         resumes={data?.data?.resumes || []}
         isLoading={isLoading}

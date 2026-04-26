@@ -61,6 +61,8 @@
       "toggleTheme": "Toggle theme"
     },
     "addResumePage": {
+      "headerTitle": "Upload Resume",
+      "headerSubtitle": "Add a new resume to your profile. AI will help extract your skills and experience automatically.",
       "titleLabel": "Resume Identifier",
       "titlePlaceholder": "e.g. Senior Frontend Developer - 2026",
       "footerNote": "Upload your resume for instant AI-powered career insights.",
@@ -131,6 +133,68 @@
       "footer": {
         "note": "Reviewing resume analysis and details.",
         "backButton": "Back to List"
+      }
+    },
+    "jobAddPage": {
+      "title": "Add Job Application",
+      "subtitle": "Track your job applications and let AI help you analyze the details.",
+      "applicationDetails": {
+        "title": "Application Details",
+        "description": "Select your resume and application source"
+      },
+      "jobDetails": {
+        "title": "Job Details",
+        "description": "These fields can be auto-filled by AI analysis"
+      },
+      "additionalInfo": {
+        "title": "Additional Information"
+      },
+      "jobDescription": {
+        "title": "Job Description",
+        "description": "Paste the full job description for AI analysis. ",
+        "hint": "for better result try to copy just important and necessary part of job description."
+      },
+      "fields": {
+        "resume": "Resume",
+        "platform": "Platform",
+        "appliedDate": "Applied Date",
+        "companyName": "Company Name",
+        "jobTitle": "Job Title",
+        "location": "Location",
+        "workType": "Work Type",
+        "salaryRange": "Salary Range",
+        "notes": "Notes"
+      },
+      "placeholders": {
+        "selectResume": "Select a resume",
+        "selectPlatform": "Select platform",
+        "pickDate": "Pick a date",
+        "companyExample": "e.g., Vercel",
+        "jobTitleExample": "e.g., Senior Software Engineer",
+        "locationExample": "e.g., San Francisco, CA",
+        "selectWorkType": "Select work type",
+        "salaryExample": "e.g. 60,000 €",
+        "notesHint": "Add any notes about this application...",
+        "pasteDescription": "Paste the job description here..."
+      },
+      "resumes": {
+        "softwareEngineer": "Software Engineer Resume",
+        "fullstack": "Full Stack Developer Resume",
+        "frontend": "Frontend Specialist Resume"
+      },
+      "platforms": {
+        "linkedin": "LinkedIn",
+        "xing": "Xing",
+        "indeed": "Indeed",
+        "stepstone": "StepStone",
+        "kununu": "Kununu",
+        "arbeitsagentur": "Arbeitsagentur",
+        "company": "Company Website"
+      },
+      "workTypes": {
+        "remote": "Remote",
+        "onsite": "On-site",
+        "hybrid": "Hybrid"
       }
     }
   }

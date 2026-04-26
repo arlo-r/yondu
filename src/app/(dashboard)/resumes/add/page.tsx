@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Footer } from "./_components/footer";
 import { toastManager } from "@/components/ui/toast";
 import { useAddResume } from "@/hooks/queries/use-add-resume";
+import { PageHeader } from "@/components/shared/page-header";
 export default function AddResumePage() {
   const t = useTranslations("Pages.addResumePage");
   const tc = useTranslations("Common");
@@ -60,6 +61,7 @@ export default function AddResumePage() {
 
   return (
     <div className="pb-24">
+      <PageHeader title={t("headerTitle")} subtitle={t("headerSubtitle")} />
       <Card className="overflow-hidden border-border/40 bg-linear-to-b from-card to-card/50 shadow-sm mb-4">
         <CardContent className="pt-6">
           <div className="grid gap-4">
