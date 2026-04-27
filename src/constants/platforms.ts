@@ -1,9 +1,9 @@
 export const JOB_PLATFORMS = [
-  { id: "linkedin", labelKey: "platforms.linkedin" },
-  { id: "xing", labelKey: "platforms.xing" },
-  { id: "indeed", labelKey: "platforms.indeed" },
-  { id: "stepstone", labelKey: "platforms.stepstone" },
-  { id: "kununu", labelKey: "platforms.kununu" },
-  { id: "arbeitsagentur", labelKey: "platforms.arbeitsagentur" },
-  { id: "company", labelKey: "platforms.company" },
+  { value: "linkedin", label: "platforms.linkedin" },
+  { value: "xing", label: "platforms.xing" },
+  { value: "indeed", label: "platforms.indeed" },
+  { value: "stepstone", label: "platforms.stepstone" },
+  { value: "kununu", label: "platforms.kununu" },
+  { value: "arbeitsagentur", label: "platforms.arbeitsagentur" },
+  { value: "company", label: "platforms.company" },
 ] as const;

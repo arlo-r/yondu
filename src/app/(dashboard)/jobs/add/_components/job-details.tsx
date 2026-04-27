@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import {
   Select,
-  SelectContent,
+  SelectPopup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -98,19 +98,23 @@ export default function JobDetails() {
               </span>
             </FieldLabel>
             <Select
+              items={WORK_TYPES.map(({ value, label }) => ({
+                value: value,
+                label: t(label),
+              }))}
               value={workType}
               onValueChange={(val) => setField("workType", val)}
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder={t("placeholders.selectWorkType")} />
               </SelectTrigger>
-              <SelectContent>
-                {WORK_TYPES.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
-                    {t(item.labelKey)}
+              <SelectPopup>
+                {WORK_TYPES.map(({ label, value }) => (
+                  <SelectItem key={value} value={value}>
+                    {t(label)}
                   </SelectItem>
                 ))}
-              </SelectContent>
+              </SelectPopup>
             </Select>
           </Field>
         </Fieldset>

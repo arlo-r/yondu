@@ -1,5 +1,5 @@
 export const WORK_TYPES = [
-  { id: "remote", labelKey: "workTypes.remote" },
-  { id: "onsite", labelKey: "workTypes.onsite" },
-  { id: "hybrid", labelKey: "workTypes.hybrid" },
+  { value: "remote", label: "workTypes.remote" },
+  { value: "onsite", label: "workTypes.onsite" },
+  { value: "hybrid", label: "workTypes.hybrid" },
 ] as const;

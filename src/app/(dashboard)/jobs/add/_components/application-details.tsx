@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { JobFormStore } from "@/store/job-form-store";
 import { useTranslations } from "next-intl";
 import { format } from "date-fns";
@@ -19,11 +20,12 @@ import {
 } from "@/components/ui/popover";
 import {
   Select,
-  SelectContent,
   SelectItem,
+  SelectPopup,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 import { cn } from "@/lib/utils";
@@ -39,6 +41,22 @@ export default function ApplicationDetails({
   const platform = JobFormStore((state) => state.platform);
   const appliedDate = JobFormStore((state) => state.appliedDate);
   const setField = JobFormStore((state) => state.setField);
+  useEffect(() => {
+    if (resumes.length > 0 && resumeId) {
+      const exists = resumes.some((r) => r.id === resumeId);
+      if (!exists) {
+        setField("resumeId", null);
+      }
+    }
+  }, [resumes, resumeId, setField]);
+  useEffect(() => {
+    if (platform) {
+      const exists = JOB_PLATFORMS.some((r) => r.value === platform);
+      if (!exists) {
+        setField("platform", null);
+      }
+    }
+  }, [platform, setField]);
 
   return (
     <Card>
@@ -56,19 +74,23 @@ export default function ApplicationDetails({
               {t("fields.resume")}
             </FieldLabel>
             <Select
+              items={resumes.map(({ id, name }) => ({
+                value: id,
+                label: name,
+              }))}
               value={resumeId}
               onValueChange={(val) => setField("resumeId", val)}
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder={t("placeholders.selectResume")} />
               </SelectTrigger>
-              <SelectContent>
+              <SelectPopup>
                 {resumes.map(({ name, id }) => (
                   <SelectItem key={id} value={id}>
                     {name}
                   </SelectItem>
                 ))}
-              </SelectContent>
+              </SelectPopup>
             </Select>
           </Field>
 
@@ -77,20 +99,25 @@ export default function ApplicationDetails({
               <Globe className="size-4 text-muted-foreground" />
               {t("fields.platform")}
             </FieldLabel>
+
             <Select
+              items={JOB_PLATFORMS.map(({ value, label }) => ({
+                value: value,
+                label: t(label),
+              }))}
               value={platform}
               onValueChange={(val) => setField("platform", val)}
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder={t("placeholders.selectPlatform")} />
               </SelectTrigger>
-              <SelectContent>
-                {JOB_PLATFORMS.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
-                    {t(item.labelKey)}
+              <SelectPopup>
+                {JOB_PLATFORMS.map(({ label, value }) => (
+                  <SelectItem key={value} value={value}>
+                    {t(label)}
                   </SelectItem>
                 ))}
-              </SelectContent>
+              </SelectPopup>
             </Select>
           </Field>
 
