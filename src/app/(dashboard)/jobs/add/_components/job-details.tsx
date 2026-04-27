@@ -50,25 +50,27 @@ export default function JobDetails() {
         <Fieldset className="max-w-full">
           <Field>
             <FieldLabel className="flex items-center gap-2">
-              <Building2 className="size-4 text-muted-foreground" />
-              {t("fields.companyName")}
-            </FieldLabel>
-            <Input 
-              value={companyName}
-              onChange={(e) => setField("companyName", e.target.value)}
-              placeholder={t("placeholders.companyExample")} 
-            />
-          </Field>
-
-          <Field>
-            <FieldLabel className="flex items-center gap-2">
               <Briefcase className="size-4 text-muted-foreground" />
               {t("fields.jobTitle")}
             </FieldLabel>
-            <Input 
+            <Input
               value={jobTitle}
               onChange={(e) => setField("jobTitle", e.target.value)}
-              placeholder={t("placeholders.jobTitleExample")} 
+              placeholder={t("placeholders.jobTitleExample")}
+            />
+          </Field>
+          <Field>
+            <FieldLabel className="flex items-center gap-2">
+              <Building2 className="size-4 text-muted-foreground" />
+              {t("fields.companyName")}
+              <span className="text-xs font-medium opacity-40 tracking-tighter">
+                {t("fields.optional")}
+              </span>
+            </FieldLabel>
+            <Input
+              value={companyName}
+              onChange={(e) => setField("companyName", e.target.value)}
+              placeholder={t("placeholders.companyExample")}
             />
           </Field>
 
@@ -76,11 +78,14 @@ export default function JobDetails() {
             <FieldLabel className="flex items-center gap-2">
               <MapPin className="size-4 text-muted-foreground" />
               {t("fields.location")}
+              <span className="text-xs font-medium opacity-40 tracking-tighter">
+                {t("fields.optional")}
+              </span>
             </FieldLabel>
-            <Input 
+            <Input
               value={location}
               onChange={(e) => setField("location", e.target.value)}
-              placeholder={t("placeholders.locationExample")} 
+              placeholder={t("placeholders.locationExample")}
             />
           </Field>
 
@@ -88,9 +93,12 @@ export default function JobDetails() {
             <FieldLabel className="flex items-center gap-2">
               <Laptop className="size-4 text-muted-foreground" />
               {t("fields.workType")}
+              <span className="text-xs font-medium opacity-40 tracking-tighter">
+                {t("fields.optional")}
+              </span>
             </FieldLabel>
-            <Select 
-              value={workType} 
+            <Select
+              value={workType}
               onValueChange={(val) => setField("workType", val)}
             >
               <SelectTrigger className="w-full">

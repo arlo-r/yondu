@@ -138,6 +138,14 @@
     "jobAddPage": {
       "title": "Add Job Application",
       "subtitle": "Track your job applications and let AI help you analyze the details.",
+      "footerNote": "Ensure all details are accurate. You can choose to save the application directly or use AI to analyze and optimize it first.",
+      "cancelButton": "Cancel",
+      "cancelTitle": "Discard Changes?",
+      "cancelDescription": "Are you sure you want to cancel? All unsaved data for this job application will be lost.",
+      "cancelDismiss": "Continue Editing",
+      "cancelConfirm": "Discard Changes",
+      "analyzeButton": "AI Analyze",
+      "saveButton": "Save Application",
       "applicationDetails": {
         "title": "Application Details",
         "description": "Select your resume and application source"
@@ -163,7 +171,9 @@
         "location": "Location",
         "workType": "Work Type",
         "salaryRange": "Salary Range",
-        "notes": "Notes"
+        "notes": "Notes",
+        "optional": "(Optional)",
+        "aiRequired": "Required for AI Analysis"
       },
       "placeholders": {
         "selectResume": "Select a resume",
