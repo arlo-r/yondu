@@ -114,35 +114,22 @@ export async function addResume(rawData: {
   }
 }
 
-export async function getResumes(page: number = 1, pageSize: number = 16) {
+export async function getResumes() {
   const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();
 
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize - 1;
-
-    const {
-      data: resumes,
-      count,
-      error,
-    } = await supabase
+    const { data: resumes, error } = await supabase
       .from("resume")
-      .select("*", { count: "exact" })
+      .select("name,id,updated_at,created_at")
       .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .range(from, to);
+      .order("created_at", { ascending: false });
 
     if (error) throw error;
-
-    const totalCount = count || 0;
 
     return {
       data: {
         resumes,
-        totalPages: Math.ceil(totalCount / pageSize),
-        currentPage: page,
-        totalCount,
       },
       error: null,
     };
@@ -210,10 +197,11 @@ export async function getResume(id: string): Promise<ActionResponse<Resume>> {
   }
 }
 
-
-export async function getDownloadUrl(fileName: string): Promise<ActionResponse<string>> {
+export async function getDownloadUrl(
+  fileName: string,
+): Promise<ActionResponse<string>> {
   const t = await getTranslations("Common.errors");
-  
+
   try {
     const { user, supabase } = await getSessionUser();
 

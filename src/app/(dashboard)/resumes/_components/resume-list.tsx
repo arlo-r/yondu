@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { FileText } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { Pager } from "@/components/shared/pager";
 import { ResumeListSkeleton } from "./resume-list-skeleton";
 import { ResumeItem } from "./resume-item";
 export interface Resume {
@@ -16,19 +15,13 @@ interface ResumeListProps {
   resumes: Resume[];
   isLoading?: boolean;
   deletingResumeId: string | null;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
   onRemove: (id: string) => void;
 }
 
 export function ResumeList({
   resumes,
-  isLoading = false,
-  currentPage,
-  totalPages,
+  isLoading = false,  
   deletingResumeId,
-  onPageChange,
   onRemove,
 }: ResumeListProps) {
   const t = useTranslations("Pages.resumesPage");
@@ -64,11 +57,6 @@ export function ResumeList({
           />
         ))}
       </div>
-      <Pager
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-      />
     </div>
   );
 }

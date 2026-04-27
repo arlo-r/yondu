@@ -5,7 +5,6 @@ import { Plus } from "lucide-react";
 import { ResumeList } from "./_components/resume-list";
 import { useResumes } from "@/hooks/queries/use-resumes";
 import { useRemoveResume } from "@/hooks/queries/use-remove-resume";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { toastManager } from "@/components/ui/toast";
 import { PageHeader } from "@/components/shared/page-header";
 import Link from "next/link";
@@ -13,12 +12,7 @@ export default function ResumePage() {
   const t = useTranslations("Pages.resumesPage");
   const tc = useTranslations("Common");
 
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
-
-  const currentPage = Number(searchParams.get("page")) || 1;
-  const { data, isLoading, isError } = useResumes(currentPage);
+  const { data, isLoading, isError } = useResumes();
   const {
     mutate: deleteResume,
     isPending: isDeleting,
@@ -34,11 +28,6 @@ export default function ResumePage() {
     }
   }, [isError, tc]);
 
-  const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", newPage.toString());
-    router.push(`${pathname}?${params.toString()}`);
-  };
   return (
     <>
       <PageHeader
@@ -54,9 +43,6 @@ export default function ResumePage() {
       <ResumeList
         resumes={data?.data?.resumes || []}
         isLoading={isLoading}
-        currentPage={data?.data?.currentPage || currentPage}
-        totalPages={data?.data?.totalPages || 0}
-        onPageChange={handlePageChange}
         onRemove={deleteResume}
         deletingResumeId={isDeleting ? deletingId : null}
       />
