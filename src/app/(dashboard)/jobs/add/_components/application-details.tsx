@@ -18,14 +18,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
+import { AppSelect } from "@/components/shared/app-select";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 import { cn } from "@/lib/utils";
@@ -73,25 +66,12 @@ export default function ApplicationDetails({
               <FileText className="size-4 text-muted-foreground" />
               {t("fields.resume")}
             </FieldLabel>
-            <Select
-              items={resumes.map(({ id, name }) => ({
-                value: id,
-                label: name,
-              }))}
+            <AppSelect
+              options={resumes.map((r) => ({ value: r.id, label: r.name }))}
               value={resumeId}
               onValueChange={(val) => setField("resumeId", val)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={t("placeholders.selectResume")} />
-              </SelectTrigger>
-              <SelectPopup>
-                {resumes.map(({ name, id }) => (
-                  <SelectItem key={id} value={id}>
-                    {name}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
+              placeholder={t("placeholders.selectResume")}
+            />
           </Field>
 
           <Field>
@@ -99,26 +79,15 @@ export default function ApplicationDetails({
               <Globe className="size-4 text-muted-foreground" />
               {t("fields.platform")}
             </FieldLabel>
-
-            <Select
-              items={JOB_PLATFORMS.map(({ value, label }) => ({
+            <AppSelect
+              options={JOB_PLATFORMS.map(({ value, label }) => ({
                 value: value,
                 label: t(label),
               }))}
               value={platform}
               onValueChange={(val) => setField("platform", val)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={t("placeholders.selectPlatform")} />
-              </SelectTrigger>
-              <SelectPopup>
-                {JOB_PLATFORMS.map(({ label, value }) => (
-                  <SelectItem key={value} value={value}>
-                    {t(label)}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
+              placeholder={t("placeholders.selectPlatform")}
+            />
           </Field>
 
           <Field>

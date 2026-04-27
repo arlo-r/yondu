@@ -45,6 +45,7 @@ export default function JobDescription() {
       <CardContent className="flex flex-col h-[calc(100%-8rem)]">
         <Textarea
           value={jobDescription}
+          maxLength={10000}
           onChange={(e) => setField("jobDescription", e.target.value)}
           placeholder={t("placeholders.pasteDescription")}
           className="flex-1 min-h-100 resize-none p-4 leading-relaxed"

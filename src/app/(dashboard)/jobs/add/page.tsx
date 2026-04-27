@@ -27,9 +27,7 @@ export default function JobAddPage() {
       <Footer
         onAnalyze={() => {}}
         onSave={() => {}}
-        onCancel={() => {}}
         isLoading={false}
-        isValid={false}
         isAIProcessing={false}
       />
     </div>

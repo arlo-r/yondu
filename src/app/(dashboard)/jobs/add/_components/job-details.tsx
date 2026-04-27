@@ -12,13 +12,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectPopup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { AppSelect } from "@/components/shared/app-select";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 
@@ -97,25 +91,15 @@ export default function JobDetails() {
                 {t("fields.optional")}
               </span>
             </FieldLabel>
-            <Select
-              items={WORK_TYPES.map(({ value, label }) => ({
+            <AppSelect
+              options={WORK_TYPES.map(({ value, label }) => ({
                 value: value,
                 label: t(label),
               }))}
               value={workType}
               onValueChange={(val) => setField("workType", val)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={t("placeholders.selectWorkType")} />
-              </SelectTrigger>
-              <SelectPopup>
-                {WORK_TYPES.map(({ label, value }) => (
-                  <SelectItem key={value} value={value}>
-                    {t(label)}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
+              placeholder={t("placeholders.selectWorkType")}
+            />
           </Field>
         </Fieldset>
       </CardContent>

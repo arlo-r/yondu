@@ -11,7 +11,6 @@ interface JobFormState {
   salary: string;
   notes: string;
   jobDescription: string;
-
   setField: <K extends keyof JobFormState>(
     field: K,
     value: JobFormState[K],
@@ -36,7 +35,6 @@ export const JobFormStore = create<JobFormState>((set) => ({
   salary: "",
   notes: "",
   jobDescription: "",
-
   setField: (field, value) => {
     set((state) => ({ ...state, [field]: value }));
 
