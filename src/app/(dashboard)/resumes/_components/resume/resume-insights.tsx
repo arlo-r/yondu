@@ -1,4 +1,4 @@
-import { ResumeAnalysisData } from "@/actions/analyze";
+import { ResumeAnalysisData } from "@/actions/analyze-resume";
 
 import { CandidateHeader } from "./candidate-header";
 import { StabilityInsight } from "./stability-insight";

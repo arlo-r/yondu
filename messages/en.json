@@ -205,6 +205,10 @@
         "remote": "Remote",
         "onsite": "On-site",
         "hybrid": "Hybrid"
+      },
+      "aiLoader": {
+        "title": "Analyzing Match Score",
+        "info": "Artificial Intelligence is processing your data..."
       }
     }
   }

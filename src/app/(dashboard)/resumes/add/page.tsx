@@ -7,7 +7,7 @@ import { CVUploader } from "@/components/shared/cv-uploader";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AiLoader } from "@/components/shared/ai-loader";
-import { analyzeResumeAction, ResumeAnalysisData } from "@/actions/analyze";
+import { analyzeResumeAction, ResumeAnalysisData } from "@/actions/analyze-resume";
 import { ResumeInsights } from "../_components/resume/resume-insights";
 import { useState } from "react";
 import { Footer } from "./_components/footer";

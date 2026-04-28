@@ -3,7 +3,7 @@ import { getSessionUser } from "@/lib/auth-utils";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { ResumeAnalysisData } from "./analyze";
+import { ResumeAnalysisData } from "./analyze-resume";
 
 // --- Types ---
 export type ActionResponse<T> = {
@@ -52,13 +52,12 @@ const ResumeAnalysisSchema = z
       })
       .default({ strengths: [], areas_to_improve: [] }),
     ai_recommendations: z.array(z.string()).default([]),
-  })
-  .passthrough();
+  });
 
 const ResumeSchema = z.object({
   name: z.string().min(3, "title must be between 3 to 50 chars").max(50),
   file_name: z.string(),
-  analysis: ResumeAnalysisSchema,
+  analysis: ResumeAnalysisSchema.optional(),
 });
 
 // --- Actions ---

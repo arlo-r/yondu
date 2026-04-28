@@ -7,6 +7,7 @@ import JobDetails from "./_components/job-details";
 import AdditionalInfo from "./_components/additional-info";
 import JobDescription from "./_components/job-description";
 import { Footer } from "./_components/footer";
+import { AiResult } from "./_components/ai-result";
 export default function JobAddPage() {
   const t = useTranslations("Pages.jobAddPage");
   const { data } = useResumes();
@@ -25,11 +26,10 @@ export default function JobAddPage() {
         </div>
       </div>
       <Footer
-        onAnalyze={() => {}}
         onSave={() => {}}
         isLoading={false}
-        isAIProcessing={false}
       />
+      <AiResult/>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addResume } from "@/actions/resumes";
-import { ResumeAnalysisData } from "@/actions/analyze";
+import { ResumeAnalysisData } from "@/actions/analyze-resume";
 import { toastManager } from "@/components/ui/toast";
 import { useTranslations } from "next-intl";
 
