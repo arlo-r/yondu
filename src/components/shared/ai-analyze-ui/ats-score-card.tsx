@@ -5,10 +5,11 @@ import { cn } from "@/lib/utils";
 import { Info } from "lucide-react";
 interface ATSScoreCardProps {
   score: number;
+  type?: "resume" | "job";
 }
 
-export function ATSScoreCard({ score }: ATSScoreCardProps) {
-  const t = useTranslations("Pages.addResumePage.analyze");
+export function ATSScoreCard({ score, type = "resume" }: ATSScoreCardProps) {
+  const t = useTranslations("Common.analyze");
 
   const scoreColor =
     score >= 80
@@ -66,7 +67,7 @@ export function ATSScoreCard({ score }: ATSScoreCardProps) {
 
         <div className="mt-4 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
-            {t("atsScore")}
+            {t(type === "resume" ? "atsScore" : "matchScore")}
           </p>
         </div>
         <div className="mt-6 flex items-start gap-2 px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

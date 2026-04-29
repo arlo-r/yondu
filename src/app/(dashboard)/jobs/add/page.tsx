@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useResumes } from "@/hooks/queries/use-resumes";
 import { PageHeader } from "@/components/shared/page-header";
@@ -8,10 +9,18 @@ import AdditionalInfo from "./_components/additional-info";
 import JobDescription from "./_components/job-description";
 import { Footer } from "./_components/footer";
 import { AiResult } from "./_components/ai-result";
+import { JobFormStore } from "@/store/job-form-store";
+
 export default function JobAddPage() {
   const t = useTranslations("Pages.jobAddPage");
   const { data } = useResumes();
-
+  const resetForm = JobFormStore((state) => state.resetForm);
+  useEffect(() => {
+    return () => {
+      resetForm();
+    };
+  }, [resetForm]);
+  
   return (
     <div className="pb-24">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
@@ -25,11 +34,8 @@ export default function JobAddPage() {
           <JobDescription />
         </div>
       </div>
-      <Footer
-        onSave={() => {}}
-        isLoading={false}
-      />
-      <AiResult/>
+      <Footer />
+      <AiResult />
     </div>
   );
 }

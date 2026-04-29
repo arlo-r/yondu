@@ -43,6 +43,31 @@
       "saved": "Changes saved successfully",
       "created": "Item created successfully",
       "uploaded": "File uploaded successfully"
+    },
+    "analyze": {
+      "aiInsights": "AI Insights",
+      "analysis": "Analysis",
+      "strengths": "Strengths",
+      "areasToImprove": "Areas to Improve",
+      "atsScore": "ATS Compatibility Score",
+      "matchScore": "Job Match Score",
+      "criticalKeywords": "Critical Missing Keywords",
+      "suggestedHeadline": "Suggested Headline",
+      "scoreNotic": "This score is a guide. If you're above 70%, your resume is already in great shape don't over-optimize.",
+      "education": "Education",
+      "experience": "Work Experience",
+      "aiRecommendations": "AI Recommendations",
+      "skills": "Skills",
+      "hardSkills": "Hard Skills",
+      "softSkills": "Soft Skills",
+      "roles": "Roles",
+      "degrees": "Degrees",
+      "languages": "Languages",
+      "level": "Level",
+      "careerStability": "Career Path Stability",
+      "certifications": "Certifications",
+      "topAdjustment": "Top Adjustment",
+      "interviewTip": "Interview Tip"
     }
   },
   "Pages": {
@@ -75,26 +100,6 @@
       "aiLoader": {
         "title": "Analyzing Resume",
         "info": "Artificial Intelligence is processing your data..."
-      },
-      "analyze": {
-        "aiInsights": "AI Insights",
-        "analysis": "Analysis",
-        "strengths": "Strengths",
-        "areasToImprove": "Areas to Improve",
-        "atsScore": "ATS Compatibility Score",
-        "scoreNotic": "This score is a guide. If you're above 70%, your resume is already in great shape don't over-optimize.",
-        "education": "Education",
-        "experience": "Work Experience",
-        "aiRecommendations": "AI Recommendations",
-        "skills": "Skills",
-        "hardSkills": "Hard Skills",
-        "softSkills": "Soft Skills",
-        "roles": "Roles",
-        "degrees": "Degrees",
-        "languages": "Languages",
-        "level": "Level",
-        "careerStability": "Career Path Stability",
-        "certifications": "Certifications"
       }
     },
     "resumesPage": {

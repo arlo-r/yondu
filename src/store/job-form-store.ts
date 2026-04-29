@@ -29,8 +29,7 @@ interface JobFormState {
     updates: Partial<Pick<JobFormState, StringKeys<JobFormState>>>,
   ) => void;
 }
-
-export const JobFormStore = create<JobFormState>((set) => ({
+const initData = {
   resumeId:
     typeof window !== "undefined"
       ? localStorage.getItem("last-resume") || null
@@ -49,6 +48,9 @@ export const JobFormStore = create<JobFormState>((set) => ({
   jobDescription: "",
   aiResult: null,
   isAIProcessing: false,
+};
+export const JobFormStore = create<JobFormState>((set) => ({
+  ...initData,
   setField: (field, value) => {
     set((state) => ({ ...state, [field]: value }));
 
@@ -63,18 +65,15 @@ export const JobFormStore = create<JobFormState>((set) => ({
   },
   updateFieldsIfEmpty: (updates) => {
     set((state) => {
-      // ایجاد یک شیء جدید برای آپدیت‌های معتبر
       const validUpdates: Partial<JobFormState> = {};
       let hasChanges = false;
 
-      // استفاده از کستینگ برای اینکه بفهمیم داریم روی کلیدهای JobFormState می‌چرخیم
       const keys = Object.keys(updates) as Array<keyof typeof updates>;
 
       for (const key of keys) {
         const currentValue = state[key];
         const newValue = updates[key];
 
-        // فقط اگر فیلد فعلی خالی بود و مقدار جدید وجود داشت
         if ((currentValue === "" || currentValue === null) && newValue) {
           validUpdates[key] = newValue;
           hasChanges = true;
@@ -86,12 +85,6 @@ export const JobFormStore = create<JobFormState>((set) => ({
   },
   resetForm: () =>
     set({
-      companyName: "",
-      jobTitle: "",
-      location: "",
-      jobDescription: "",
-      aiResult: null,
-      isAIProcessing: false,
-      appliedDate: new Date(),
+      ...initData,
     }),
 }));

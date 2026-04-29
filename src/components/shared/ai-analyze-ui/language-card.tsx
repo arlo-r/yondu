@@ -10,7 +10,7 @@ interface LanguagesCardProps {
 }
 
 export function LanguagesCard({ languages }: LanguagesCardProps) {
-  const t = useTranslations("Pages.addResumePage.analyze");
+  const t = useTranslations("Common.analyze");
   if (!languages || languages.length === 0) return null;
 
   return (

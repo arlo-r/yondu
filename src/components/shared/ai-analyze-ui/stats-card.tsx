@@ -16,7 +16,7 @@ interface StatsCardProps {
 }
 
 export function StatsCard({ stats }: StatsCardProps) {
-  const t = useTranslations("Pages.addResumePage.analyze");
+  const t = useTranslations("Common.analyze");
 
   const items = [
     { label: t("roles"), value: stats.roles_count, icon: Briefcase },

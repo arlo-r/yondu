@@ -7,7 +7,7 @@ import { toastManager } from "@/components/ui/toast";
 import { PageLoader } from "@/components/shared/page-loader";
 import { PageNotFound } from "@/components/shared/page-not-found";
 import { PageError } from "@/components/shared/page-error";
-import { ResumeInsights } from "../_components/resume/resume-insights";
+import { ResumeInsights } from "../_components/resume-insights";
 import { ResumeDownloadCard } from "./_components/resume-download-card";
 import { Footer } from "./_components/footer";
 interface PageProps {

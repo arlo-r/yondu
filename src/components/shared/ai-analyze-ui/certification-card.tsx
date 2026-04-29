@@ -11,7 +11,7 @@ interface CertificationsCardProps {
 }
 
 export function CertificationsCard({ certifications }: CertificationsCardProps) {
-  const t = useTranslations("Pages.addResumePage.analyze");
+  const t = useTranslations("Common.analyze");
 
   if (!certifications || certifications.length === 0) return null;
 

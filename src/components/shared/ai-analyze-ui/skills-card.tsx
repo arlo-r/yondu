@@ -10,7 +10,7 @@ interface SkillsCardProps {
 }
 
 export function SkillsCard({ skills }: SkillsCardProps) {
-  const t = useTranslations("Pages.addResumePage.analyze");
+  const t = useTranslations("Common.analyze");
 
   return (
     <Card className="overflow-hidden border-border/40 bg-linear-to-b from-card to-card/50 shadow-sm">
