@@ -96,24 +96,57 @@ export async function addJobAction(
   }
 }
 
-export async function getJobsAction(page: number = 1, pageSize: number = 16) {
+export async function getJobsAction(
+  page: number = 1,
+  pageSize: number = 16,
+  filters?: {
+    search?: string;
+    platform?: string;
+    status?: string;
+    resume?: string;
+    type?: string;
+  },
+) {
   const t = await getTranslations("Common.errors");
+
   try {
     const { user, supabase } = await getSessionUser();
 
     const from = (page - 1) * pageSize;
     const to = from + pageSize - 1;
 
+    let query = supabase
+      .from("job")
+      .select("*", { count: "exact" }) 
+      .eq("user_id", user.id);
+
+    if (filters?.search) {
+      query = query.or(
+        `title.ilike.%${filters.search}%,company_name.ilike.%${filters.search}%`,
+      );
+    }
+
+    if (filters?.platform && filters.platform !== "all") {
+      query = query.eq("platform", filters.platform);
+    }
+
+    if (filters?.status && filters.status !== "all") {
+      query = query.eq("status", filters.status);
+    }
+
+    if (filters?.resume && filters.resume !== "all") {
+      query = query.eq("resume_id", filters.resume);
+    }
+
+    if (filters?.type && filters.type !== "all") {
+      query = query.eq("remote_type", filters.type);
+    }
+
     const {
       data: jobs,
       count,
       error,
-    } = await supabase
-      .from("job")
-      .select("title,id,updated_at", { count: "exact" })
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .range(from, to);
+    } = await query.order("created_at", { ascending: false }).range(from, to);
 
     if (error) throw error;
 
