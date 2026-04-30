@@ -5,6 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 interface Option {
   value: string;
@@ -24,10 +25,15 @@ export function AppSelect({
   value,
   onValueChange,
   placeholder,
+  className,
 }: AppSelectProps) {
   return (
-    <Select items={options} value={value ?? undefined} onValueChange={onValueChange}>
-      <SelectTrigger className="w-full">
+    <Select
+      items={options}
+      value={value ?? undefined}
+      onValueChange={onValueChange}
+    >
+      <SelectTrigger className={cn("w-full", className)}>
         <div className="grid max-w-fit overflow-hidden">
           <SelectValue placeholder={placeholder} />
         </div>

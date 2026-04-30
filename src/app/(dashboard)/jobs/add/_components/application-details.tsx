@@ -29,6 +29,7 @@ export default function ApplicationDetails({
   resumes: { id: string; name: string }[];
 }) {
   const t = useTranslations("Pages.jobAddPage");
+  const tc = useTranslations("Common");
 
   const resumeId = JobFormStore((state) => state.resumeId);
   const platform = JobFormStore((state) => state.platform);
@@ -82,7 +83,7 @@ export default function ApplicationDetails({
             <AppSelect
               options={JOB_PLATFORMS.map(({ value, label }) => ({
                 value: value,
-                label: t(label),
+                label: tc(label),
               }))}
               value={platform}
               onValueChange={(val) => setField("platform", val)}

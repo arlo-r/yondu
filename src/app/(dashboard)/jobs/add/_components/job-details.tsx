@@ -18,6 +18,7 @@ import { Fieldset } from "@/components/ui/fieldset";
 
 export default function JobDetails() {
   const t = useTranslations("Pages.jobAddPage");
+  const tc = useTranslations("Common");
 
   const companyName = JobFormStore((state) => state.companyName);
   const jobTitle = JobFormStore((state) => state.jobTitle);
@@ -94,7 +95,7 @@ export default function JobDetails() {
             <AppSelect
               options={WORK_TYPES.map(({ value, label }) => ({
                 value: value,
-                label: t(label),
+                label: tc(label),
               }))}
               value={workType}
               onValueChange={(val) => setField("workType", val)}

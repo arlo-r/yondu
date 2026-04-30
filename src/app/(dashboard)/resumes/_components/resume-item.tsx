@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FileText, Download, Eye, Trash2, FileEdit } from "lucide-react";
+import { FileText, Eye, Trash2, FileEdit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/shared/confirm-modal";
 import { Resume } from "./resume-list";

@@ -1,5 +1,7 @@
 {
   "Common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
     "header": {
       "resumes": "Resumes",
       "jobs": "Jobs"
@@ -68,6 +70,28 @@
       "certifications": "Certifications",
       "topAdjustment": "Top Adjustment",
       "interviewTip": "Interview Tip"
+    },
+    "platforms": {
+      "linkedin": "LinkedIn",
+      "xing": "Xing",
+      "indeed": "Indeed",
+      "stepstone": "StepStone",
+      "kununu": "Kununu",
+      "arbeitsagentur": "Arbeitsagentur",
+      "company": "Company Website"
+    },
+    "workTypes": {
+      "remote": "Remote",
+      "onsite": "On-site",
+      "hybrid": "Hybrid"
+    },
+    "applicationStatus": {
+      "saved": "Saved",
+      "applied": "Applied",
+      "interviewing": "Interviewing",
+      "offered": "Offered",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
     }
   },
   "Pages": {
@@ -197,23 +221,48 @@
         "fullstack": "Full Stack Developer Resume",
         "frontend": "Frontend Specialist Resume"
       },
-      "platforms": {
-        "linkedin": "LinkedIn",
-        "xing": "Xing",
-        "indeed": "Indeed",
-        "stepstone": "StepStone",
-        "kununu": "Kununu",
-        "arbeitsagentur": "Arbeitsagentur",
-        "company": "Company Website"
-      },
-      "workTypes": {
-        "remote": "Remote",
-        "onsite": "On-site",
-        "hybrid": "Hybrid"
-      },
       "aiLoader": {
         "title": "Analyzing Match Score",
         "info": "Artificial Intelligence is processing your data..."
+      }
+    },
+    "jobsPage": {
+      "header": {
+        "title": "Job Collection",
+        "subtitle": "Organize, analyze, and track the career opportunities you've found",
+        "addNew": "Add New Job Ad"
+      },
+      "filters": {
+        "searchPlaceholder": "Search by job title or company...",
+        "clearFilters": "Clear filters",
+        "label": "Filters",
+        "allPlatforms": "All Platforms",
+        "allStatuses": "All Statuses",
+        "allResumes": "All Resumes",
+        "allTypes": "All Types"
+      },
+      "table": {
+        "empty": {
+          "title": "No applications found",
+          "description": "Try adjusting your search or filters to find what you're looking for."
+        },
+        "columns": {
+          "position": "Position",
+          "location": "Location",
+          "type": "Type",
+          "platform": "Platform",
+          "status": "Status",
+          "applied": "Applied",
+          "actions": "Actions"
+        },
+        "actions": {
+          "view": "View details",
+          "remove": "Remove"
+        },
+        "deleteModal": {
+          "title": "Delete Application",
+          "description": "Are you sure you want to delete your application for \"{title}\" at \"{company}\"? This action cannot be undone."
+        }
       }
     }
   }
