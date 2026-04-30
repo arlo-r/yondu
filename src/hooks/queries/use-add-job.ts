@@ -44,9 +44,7 @@ export function useAddJob() {
       resetForm();
       router.push("/jobs");
     },
-    onError: (err) => {
-      console.log(err);
-      
+    onError: () => {      
       toastManager.add({
         description: tc("errors.createError"),
         type: "error",
