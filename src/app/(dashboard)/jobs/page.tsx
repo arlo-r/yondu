@@ -12,6 +12,7 @@ import { APPLICATION_STATUS } from "@/constants/application-status";
 import { useJobs } from "@/hooks/queries/use-jobs";
 import { useJobFilters } from "@/hooks/use-job-filters";
 import { useResumes } from "@/hooks/queries/use-resumes";
+import { useRemoveJob } from "@/hooks/queries/use-remove-job";
 export default function JobsPage() {
   const t = useTranslations("Pages.jobsPage");
   const tc = useTranslations("Common");
@@ -23,6 +24,11 @@ export default function JobsPage() {
     pageSize,
     currentFilters,
   );
+  const {
+    mutate: deleteResume,
+    isPending: isDeleting,
+    variables: deletingId,
+  } = useRemoveJob();
 
   // Get unique filter options
   const resumeOptions =
@@ -46,7 +52,6 @@ export default function JobsPage() {
     })),
   };
 
-  const handleDelete = (id: string) => {};
   return (
     <>
       <PageHeader
@@ -68,7 +73,9 @@ export default function JobsPage() {
         <JobsTable
           isLoading={isLoading}
           jobs={data?.data?.jobs || []}
-          onRemove={handleDelete}
+          isDeleting={isDeleting}
+          deletingId={isDeleting ? deletingId : undefined}
+          onRemove={deleteResume}
           actionDisable={false}
         />
       </div>

@@ -24,6 +24,8 @@ interface JobsTableProps {
   jobs: Job[];
   onRemove: (id: string) => void;
   actionDisable: boolean;
+  isDeleting: boolean;
+  deletingId?: string | number;
 }
 
 const statusColors: Record<Job["status"], string> = {
@@ -52,6 +54,8 @@ export function JobsTable({
   jobs,
   onRemove,
   actionDisable,
+  isDeleting,
+  deletingId,
 }: JobsTableProps) {
   const t = useTranslations("Pages.jobsPage.table");
   const tc = useTranslations("Common");
@@ -147,6 +151,7 @@ export function JobsTable({
                   <TooltipTrigger
                     render={
                       <ConfirmModal
+                        disable={isDeleting && deletingId === job.id}
                         trigger={<Trash2 className="size-4 text-destructive" />}
                         title={t("deleteModal.title")}
                         description={t("deleteModal.description", {
