@@ -117,9 +117,11 @@ export async function getJobsAction(
 
     let query = supabase
       .from("job")
-      .select("*", { count: "exact" })
+      .select(
+        "id,title,company_name,location,remote_type,platform,status,applied_at,updated_at,resume_name",
+        { count: "exact" },
+      )
       .eq("user_id", user.id);
-
     if (filters?.search) {
       query = query.or(
         `title.ilike.%${filters.search}%,company_name.ilike.%${filters.search}%`,
@@ -183,5 +185,27 @@ export async function removeJob(id: string): Promise<ActionResponse<string>> {
     return { data: "deleted", error: null };
   } catch {
     return { data: null, error: t("deleteError") };
+  }
+}
+
+export async function getJobAction(
+  id: string,
+): Promise<ActionResponse<JobType>> {
+  const t = await getTranslations("Common.errors");
+  try {
+    const { user, supabase } = await getSessionUser();
+
+    const { data, error } = await supabase
+      .from("job")
+      .select()
+      .eq("user_id", user.id)
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+    return { data, error: null };
+  } catch (err) {
+    console.error("Unexpected Error:", err);
+    return { data: null, error: t("unexpectedError") };
   }
 }
