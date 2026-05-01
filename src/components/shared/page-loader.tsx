@@ -29,7 +29,7 @@ export function PageLoader({ message, size = "lg", className }: PageLoaderProps)
       )}
     >
       <div className="flex flex-col items-center gap-4 text-center">
-        <Spinner className={cn("text-primary", sizeClasses[size])} />
+        <Spinner className={cn("text-muted-foreground", sizeClasses[size])} />
         <p className="text-sm font-medium text-muted-foreground animate-pulse">
           {message ?? t("defaultMessage")}
         </p>

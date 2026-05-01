@@ -1,5 +1,5 @@
 "use client";
-
+import { useState, useEffect } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -18,14 +18,23 @@ interface JobsFiltersProps {
 
 export function JobsFilters({ filterOptions }: JobsFiltersProps) {
   const t = useTranslations("Pages.jobsPage.filters");
-  
-  const {
-    updateFilter,
-    currentFilters,
-    resetFilters,
-    isFilterActive,
-    setSearchTerm,
-  } = useJobFilters();
+  const { updateFilter, currentFilters, resetFilters, isFilterActive } =
+    useJobFilters();
+  const [localSearch, setLocalSearch] = useState(currentFilters.search);
+  const [prevSearch, setPrevSearch] = useState(currentFilters.search);
+
+  if (currentFilters.search !== prevSearch) {
+    setLocalSearch(currentFilters.search);
+    setPrevSearch(currentFilters.search);
+  }
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (localSearch !== currentFilters.search) {
+        updateFilter("search", localSearch);
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [localSearch, updateFilter, currentFilters.search]);
 
   return (
     <div className="space-y-4">
@@ -35,8 +44,8 @@ export function JobsFilters({ filterOptions }: JobsFiltersProps) {
           <Input
             type="text"
             placeholder={t("searchPlaceholder")}
-            value={currentFilters.search}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            value={localSearch}
+            onChange={(e) => setLocalSearch(e.target.value)}
             className="pl-9"
             size="lg"
           />

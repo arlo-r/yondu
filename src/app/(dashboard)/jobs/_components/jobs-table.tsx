@@ -16,10 +16,11 @@ import Link from "next/link";
 import { ConfirmModal } from "@/components/shared/confirm-modal";
 import { useTranslations } from "next-intl"; // اضافه شد
 import { EmptyState } from "@/components/shared/empty-state";
-
+import { PageLoader } from "@/components/shared/page-loader";
 import { Job } from "./types";
 
 interface JobsTableProps {
+  isLoading: boolean;
   jobs: Job[];
   onRemove: (id: string) => void;
   actionDisable: boolean;
@@ -46,10 +47,18 @@ function formatDate(dateString: string): string {
   });
 }
 
-export function JobsTable({ jobs, onRemove, actionDisable }: JobsTableProps) {
-  const t = useTranslations("Pages.jobsPage.table"); 
+export function JobsTable({
+  isLoading,
+  jobs,
+  onRemove,
+  actionDisable,
+}: JobsTableProps) {
+  const t = useTranslations("Pages.jobsPage.table");
   const tc = useTranslations("Common");
 
+  if (isLoading) {
+    return <PageLoader />;
+  }
   if (jobs.length === 0) {
     return (
       <EmptyState

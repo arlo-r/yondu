@@ -149,7 +149,6 @@ export async function getJobsAction(
     } = await query.order("created_at", { ascending: false }).range(from, to);
 
     if (error) throw error;
-
     const totalCount = count || 0;
 
     return {
