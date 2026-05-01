@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { signInWithEmail } from "@/actions/auth";
+import { signInWithEmailAction } from "@/actions/auth";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
@@ -21,7 +21,7 @@ export default function LoginPage() {
   const t = useTranslations("Pages.loginPage");
   const searchParams = useSearchParams();
   const next = searchParams.get("next");
-  const [state, action, isPending] = useActionState(signInWithEmail, null);
+  const [state, action, isPending] = useActionState(signInWithEmailAction, null);
   console.log(state);
 
   return (

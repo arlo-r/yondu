@@ -1,10 +1,10 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { getResumes } from "@/actions/resumes";
+import { getResumesAction } from "@/actions/resumes";
 export function useResumes() {
   return useQuery({
     queryKey: ["resumes"],
-    queryFn: () => getResumes(),
+    queryFn: () => getResumesAction(),
     placeholderData: (previousData) => previousData,
   });
 }

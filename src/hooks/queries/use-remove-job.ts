@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { removeJob } from "@/actions/jobs";
+import { removeJobAction } from "@/actions/jobs";
 import { toastManager } from "@/components/ui/toast";
 import { useTranslations } from "next-intl";
 
@@ -8,7 +8,7 @@ export function useRemoveJob() {
   const tc = useTranslations("Common");
 
   return useMutation({
-    mutationFn: (id: string) => removeJob(id),
+    mutationFn: (id: string) => removeJobAction(id),
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["jobs"] });

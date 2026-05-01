@@ -2,7 +2,7 @@
 
 import { use, useTransition } from "react";
 import { useResume } from "@/hooks/queries/use-resume";
-import { getDownloadUrl } from "@/actions/resumes";
+import { getDownloadUrlAction } from "@/actions/resumes";
 import { toastManager } from "@/components/ui/toast";
 import { PageLoader } from "@/components/shared/page-loader";
 import { PageNotFound } from "@/components/shared/page-not-found";
@@ -27,7 +27,7 @@ export default function ResumePage({ params }: PageProps) {
   }
   const handleDownload = () => {
     startTransition(async () => {
-      const { data: url, error } = await getDownloadUrl(resume?.file_name);
+      const { data: url, error } = await getDownloadUrlAction(resume?.file_name);
 
       if (error) {
         toastManager.add({ description: error, type: "error" });

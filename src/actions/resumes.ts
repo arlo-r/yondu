@@ -62,7 +62,7 @@ const ResumeSchema = z.object({
 
 // --- Actions ---
 
-export async function addResume(rawData: {
+export async function addResumeAction(rawData: {
   name: string;
   file_name: string;
   analysis?: ResumeAnalysisData;
@@ -113,7 +113,7 @@ export async function addResume(rawData: {
   }
 }
 
-export async function getResumes() {
+export async function getResumesAction() {
   const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();
@@ -138,7 +138,7 @@ export async function getResumes() {
   }
 }
 
-export async function removeResume(
+export async function removeResumeAction(
   id: string,
 ): Promise<ActionResponse<string>> {
   const t = await getTranslations("Common.errors");
@@ -176,7 +176,7 @@ export async function removeResume(
   }
 }
 
-export async function getResume(id: string): Promise<ActionResponse<Resume>> {
+export async function getResumeAction(id: string): Promise<ActionResponse<Resume>> {
   const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();
@@ -196,7 +196,7 @@ export async function getResume(id: string): Promise<ActionResponse<Resume>> {
   }
 }
 
-export async function getDownloadUrl(
+export async function getDownloadUrlAction(
   fileName: string,
 ): Promise<ActionResponse<string>> {
   const t = await getTranslations("Common.errors");

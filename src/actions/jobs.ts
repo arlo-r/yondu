@@ -168,7 +168,7 @@ export async function getJobsAction(
   }
 }
 
-export async function removeJob(id: string): Promise<ActionResponse<string>> {
+export async function removeJobAction(id: string): Promise<ActionResponse<string>> {
   const t = await getTranslations("Common.errors");
   try {
     const { user, supabase } = await getSessionUser();
