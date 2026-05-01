@@ -118,7 +118,7 @@ export async function getJobsAction(
     let query = supabase
       .from("job")
       .select(
-        "id,title,company_name,location,remote_type,platform,status,applied_at,updated_at,resume_name",
+        "id,title,company_name,location,remote_type,platform,status,applied_at,updated_at",
         { count: "exact" },
       )
       .eq("user_id", user.id);

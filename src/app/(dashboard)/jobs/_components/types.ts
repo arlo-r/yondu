@@ -8,13 +8,12 @@ export interface Job {
   status: "Applied" | "Interview" | "Offer" | "Rejected";
   applied_at: string;
   updated_at: string;
-  resume_name: string;
 }
 
 export interface JobFilters {
   search: string;
   platform: string;
   status: string;
-  resume_name: string;
+  resume_id: string;
   location: string;
 }
