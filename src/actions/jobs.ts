@@ -2,32 +2,11 @@
 import { getSessionUser } from "@/lib/auth-utils";
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
-import {JobMatchAnalysisType} from "./analyze-job"
 import { z } from "zod";
 // --- Types ---
 export type ActionResponse<T> = {
   data: T | null;
   error: string | null;
-};
-
-export type JobType = {
-  id: string;
-  title: string;
-  company_name: string;
-  location?: string;
-  remote_type?: string;
-  platform?: string;
-  status: string;
-  applied_at: string;
-  updated_at: string;
-  interview_date: string;
-  rejection_date: string;
-  salary_range?: string;
-  notes?: string;
-  job_description?: string;
-  analysis?: JobMatchAnalysisType;
-  user_id: string;
-  resume_id: string;
 };
 
 // --- Schemas ---
@@ -67,6 +46,67 @@ const AddJobSchema = z.object({
   job_description: z.string().optional(),
   analysis: jobMatchAnalysisSchema.optional(),
 });
+
+const UpdateJobSchema = z.object({
+  status: z.string().min(1),
+  notes: z.string().optional(),
+});
+
+const optionalStringSchema = z.preprocess(
+  (value) => (value === null ? undefined : value),
+  z.string().optional(),
+);
+
+const JobSchema = z.object({
+  id: z.string().min(1),
+  title: z.string(),
+  company_name: z.string(),
+  location: optionalStringSchema,
+  remote_type: optionalStringSchema,
+  platform: optionalStringSchema,
+  status: z.string(),
+  applied_at: z.string(),
+  updated_at: z.string(),
+  interview_date: optionalStringSchema,
+  rejection_date: optionalStringSchema,
+  salary_range: optionalStringSchema,
+  notes: optionalStringSchema,
+  job_description: optionalStringSchema,
+  analysis: jobMatchAnalysisSchema.optional().nullable(),
+  user_id: z.string(),
+  resume_id: z.string(),
+});
+
+const JobListItemSchema = z.object({
+  id: z.string().min(1),
+  title: z.string(),
+  company_name: z.string(),
+  location: z.string(),
+  remote_type: z.string(),
+  platform: z.string(),
+  status: z.string(),
+  applied_at: z.string(),
+  updated_at: z.string(),
+});
+
+const FiltersSchema = z
+  .object({
+    search: z.string().optional(),
+    platform: z.string().optional(),
+    status: z.string().optional(),
+    resume: z.string().optional(),
+    type: z.string().optional(),
+  })
+  .optional();
+
+const PaginationSchema = z.object({
+  page: z.number().int().min(1),
+  pageSize: z.number().int().min(1).max(100),
+});
+
+const IdSchema = z.string().min(1);
+
+export type JobType = z.infer<typeof JobSchema>;
 
 // --- Actions ---
 
@@ -109,12 +149,22 @@ export async function getJobsAction(
   },
 ) {
   const t = await getTranslations("Common.errors");
+  const parsedPagination = PaginationSchema.safeParse({ page, pageSize });
+  const parsedFilters = FiltersSchema.safeParse(filters);
+
+  if (!parsedPagination.success || !parsedFilters.success) {
+    return { data: null, error: t("invalidData") };
+  }
+
+  const validatedPage = parsedPagination.data.page;
+  const validatedPageSize = parsedPagination.data.pageSize;
+  const validatedFilters = parsedFilters.data;
 
   try {
     const { user, supabase } = await getSessionUser();
 
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize - 1;
+    const from = (validatedPage - 1) * validatedPageSize;
+    const to = from + validatedPageSize - 1;
 
     let query = supabase
       .from("job")
@@ -123,26 +173,26 @@ export async function getJobsAction(
         { count: "exact" },
       )
       .eq("user_id", user.id);
-    if (filters?.search) {
+    if (validatedFilters?.search) {
       query = query.or(
-        `title.ilike.%${filters.search}%,company_name.ilike.%${filters.search}%`,
+        `title.ilike.%${validatedFilters.search}%,company_name.ilike.%${validatedFilters.search}%`,
       );
     }
 
-    if (filters?.platform && filters.platform !== "all") {
-      query = query.eq("platform", filters.platform);
+    if (validatedFilters?.platform && validatedFilters.platform !== "all") {
+      query = query.eq("platform", validatedFilters.platform);
     }
 
-    if (filters?.status && filters.status !== "all") {
-      query = query.eq("status", filters.status);
+    if (validatedFilters?.status && validatedFilters.status !== "all") {
+      query = query.eq("status", validatedFilters.status);
     }
 
-    if (filters?.resume && filters.resume !== "all") {
-      query = query.eq("resume_id", filters.resume);
+    if (validatedFilters?.resume && validatedFilters.resume !== "all") {
+      query = query.eq("resume_id", validatedFilters.resume);
     }
 
-    if (filters?.type && filters.type !== "all") {
-      query = query.eq("remote_type", filters.type);
+    if (validatedFilters?.type && validatedFilters.type !== "all") {
+      query = query.eq("remote_type", validatedFilters.type);
     }
 
     const {
@@ -152,13 +202,17 @@ export async function getJobsAction(
     } = await query.order("created_at", { ascending: false }).range(from, to);
 
     if (error) throw error;
+    const parsedJobs = z.array(JobListItemSchema).safeParse(jobs ?? []);
+    if (!parsedJobs.success) {
+      return { data: null, error: t("invalidData") };
+    }
     const totalCount = count || 0;
 
     return {
       data: {
         jobs,
-        totalPages: Math.ceil(totalCount / pageSize),
-        currentPage: page,
+        totalPages: Math.ceil(totalCount / validatedPageSize),
+        currentPage: validatedPage,
         totalCount,
       },
       error: null,
@@ -169,8 +223,15 @@ export async function getJobsAction(
   }
 }
 
-export async function removeJobAction(id: string): Promise<ActionResponse<string>> {
+export async function removeJobAction(
+  id: string,
+): Promise<ActionResponse<string>> {
   const t = await getTranslations("Common.errors");
+  const parsedId = IdSchema.safeParse(id);
+  if (!parsedId.success) {
+    return { data: null, error: t("invalidData") };
+  }
+
   try {
     const { user, supabase } = await getSessionUser();
 
@@ -178,7 +239,7 @@ export async function removeJobAction(id: string): Promise<ActionResponse<string
       .from("job")
       .delete()
       .eq("user_id", user.id)
-      .eq("id", id);
+      .eq("id", parsedId.data);
 
     if (error) throw error;
 
@@ -193,6 +254,11 @@ export async function getJobAction(
   id: string,
 ): Promise<ActionResponse<JobType>> {
   const t = await getTranslations("Common.errors");
+  const parsedId = IdSchema.safeParse(id);
+  if (!parsedId.success) {
+    return { data: null, error: t("invalidData") };
+  }
+
   try {
     const { user, supabase } = await getSessionUser();
 
@@ -200,11 +266,43 @@ export async function getJobAction(
       .from("job")
       .select()
       .eq("user_id", user.id)
-      .eq("id", id)
+      .eq("id", parsedId.data)
       .single();
 
     if (error) throw error;
-    return { data, error: null };
+    const parsedJob = JobSchema.safeParse(data);
+    if (!parsedJob.success) {
+      return { data: null, error: t("invalidData") };
+    }
+
+    return { data: parsedJob.data, error: null };
+  } catch (err) {
+    console.error("Unexpected Error:", err);
+    return { data: null, error: t("unexpectedError") };
+  }
+}
+
+export async function updateJobAction(
+  id: string,
+  data: z.infer<typeof UpdateJobSchema>,
+): Promise<ActionResponse<boolean>> {
+  const t = await getTranslations("Common.errors");
+  const parsedId = IdSchema.safeParse(id);
+  const parsedData = UpdateJobSchema.safeParse(data);
+  if (!parsedId.success || !parsedData.success) {
+    return { data: null, error: t("invalidData") };
+  }
+
+  try {
+    const { user, supabase } = await getSessionUser();
+
+    const { error } = await supabase
+      .from("job")
+      .update(parsedData.data)
+      .eq("user_id", user.id)
+      .eq("id", parsedId.data);
+    if (error) throw error;
+    return { data: true, error: null };
   } catch (err) {
     console.error("Unexpected Error:", err);
     return { data: null, error: t("unexpectedError") };
