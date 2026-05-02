@@ -4,13 +4,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Info } from "lucide-react";
 interface ATSScoreCardProps {
-  score: number;
+  score?: number;
   type?: "resume" | "job";
 }
 
 export function ATSScoreCard({ score, type = "resume" }: ATSScoreCardProps) {
   const t = useTranslations("Common.analyze");
-
+  if (!score) return null;
   const scoreColor =
     score >= 80
       ? "text-emerald-500"

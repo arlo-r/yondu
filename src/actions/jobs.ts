@@ -2,6 +2,7 @@
 import { getSessionUser } from "@/lib/auth-utils";
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
+import {JobMatchAnalysisType} from "./analyze-job"
 import { z } from "zod";
 // --- Types ---
 export type ActionResponse<T> = {
@@ -24,7 +25,7 @@ export type JobType = {
   salary_range?: string;
   notes?: string;
   job_description?: string;
-  analysis?: string;
+  analysis?: JobMatchAnalysisType;
   user_id: string;
   resume_id: string;
 };

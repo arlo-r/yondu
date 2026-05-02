@@ -3,12 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Target } from "lucide-react";
 
 interface CriticalMissingCardProps {
-  keywords: string[];
+  keywords?: string[];
 }
 
 export function CriticalMissingCard({ keywords }: CriticalMissingCardProps) {
   const t = useTranslations("Common.analyze");
-
+  if (!keywords) return null;
   return (
     <Card className="overflow-hidden border-border/40 bg-linear-to-b from-card to-card/50 shadow-sm">
       <CardContent className="p-6">

@@ -1,11 +1,6 @@
-
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Briefcase,
-  GraduationCap,
-  Zap,
-} from "lucide-react";
+import { Briefcase, GraduationCap, Zap } from "lucide-react";
 
 interface StatsCardProps {
   stats: {
@@ -17,11 +12,12 @@ interface StatsCardProps {
 
 export function StatsCard({ stats }: StatsCardProps) {
   const t = useTranslations("Common.analyze");
+  if (!stats) return null;
 
   const items = [
-    { label: t("roles"), value: stats.roles_count, icon: Briefcase },
-    { label: t("skills"), value: stats.skills_count, icon: Zap }, // Zap حس AI مدرن‌تری دارد
-    { label: t("degrees"), value: stats.degrees_count, icon: GraduationCap },
+    { label: t("roles"), value: stats?.roles_count, icon: Briefcase },
+    { label: t("skills"), value: stats?.skills_count, icon: Zap },
+    { label: t("degrees"), value: stats?.degrees_count, icon: GraduationCap },
   ];
 
   return (

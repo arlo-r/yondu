@@ -171,7 +171,7 @@ export async function removeResumeAction(
 
     revalidatePath("/resumes");
     return { data: "deleted", error: null };
-  } catch (err) {
+  } catch {
     return { data: null, error: t("deleteError") };
   }
 }

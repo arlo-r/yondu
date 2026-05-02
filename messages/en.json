@@ -2,6 +2,7 @@
   "Common": {
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "edit": "Edit",
     "header": {
       "resumes": "Resumes",
       "jobs": "Jobs"
@@ -263,6 +264,28 @@
           "title": "Delete Application",
           "description": "Are you sure you want to delete your application for \"{title}\" at \"{company}\"? This action cannot be undone."
         }
+      }
+    },
+    "jobPage": {
+      "applicationStatus": {
+        "title": "Application status",
+        "description": "Update the status and notes for this application.",
+        "fields": {
+          "status": "Application status",
+          "notes": "Notes"
+        },
+        "optional": "(Optional)",
+        "placeholders": {
+          "selectStatus": "Select application status",
+          "notes": "Add any notes about this application…"
+        }
+      },
+      "applicationDescription": {
+        "title": "Application Description"
+      },
+      "footer": {
+        "note": "Reviewing application analysis and details.",
+        "backButton": "Back to List"
       }
     }
   }

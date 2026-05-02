@@ -2,9 +2,9 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { Type } from "lucide-react";
 
-export function HeadLineCard({ value }: { value: string }) {
+export function HeadLineCard({ value }: { value?: string }) {
   const t = useTranslations("Common.analyze");
-
+  if (!value) return null;
   return (
     <Card className="overflow-hidden border-border/40 bg-linear-to-b from-card to-card/50 shadow-sm">
       <CardContent className="p-6">
