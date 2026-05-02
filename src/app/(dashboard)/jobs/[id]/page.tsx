@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import { useJob } from "@/hooks/queries/use-job";
+import { useUpdateJob } from "@/hooks/queries/use-update-job";
 import { ApplicationStatus } from "./_components/application-status";
 import { ApplicationDescription } from "./_components/application-description";
 import { PageLoader } from "@/components/shared/page-loader";
@@ -21,12 +22,17 @@ interface PageProps {
 export default function JobPage({ params }: PageProps) {
   const { id } = use(params);
   const { data: job, isLoading, error } = useJob(id);
+  const { mutate: updateJob, isPending: isUpdating } = useUpdateJob();
 
   if (isLoading) return <PageLoader />;
   if (error) return <PageError />;
   if (!job) {
     return <PageNotFound />;
   }
+
+  const handleUpdate = (status: string, notes: string) => {
+    updateJob({ id: job.id, status, notes });
+  };
 
   return (
     <div className="space-y-6 mt-6 pb-14">
@@ -41,7 +47,12 @@ export default function JobPage({ params }: PageProps) {
       />
       <div className="grid gap-6 lg:grid-cols-[55fr_45fr]">
         <div className="space-y-6">
-          <ApplicationStatus status={job.status} notes={job.notes} />
+          <ApplicationStatus
+            status={job.status}
+            notes={job.notes}
+            isUpdating={isUpdating}
+            onUpdate={handleUpdate}
+          />
           <ApplicationDescription description={job.job_description ?? ""} />
         </div>
         <div className="space-y-6">

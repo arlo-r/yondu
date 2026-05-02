@@ -19,9 +19,13 @@ import { Button } from "@/components/ui/button";
 export function ApplicationStatus({
   status,
   notes,
+  isUpdating,
+  onUpdate,
 }: {
   status: string;
   notes?: string;
+  isUpdating?: boolean;
+  onUpdate: (status: string, notes: string) => void;
 }) {
   const t = useTranslations("Pages.jobPage.applicationStatus");
   const tc = useTranslations("Common");
@@ -73,9 +77,9 @@ export function ApplicationStatus({
         </Fieldset>
         <Button
 
-          onClick={() => console.log("hh")}
-          loading={false}
-          disabled={statusLocal == status && notesLocal == notes}
+          onClick={() => onUpdate(statusLocal, notesLocal)}
+          loading={isUpdating}
+          disabled={statusLocal === status && notesLocal === (notes ?? "")}
           className="w-full mt-4 flex-[1.5] sm:flex-none sm:px-10 shadow-lg shadow-primary/20"
         >
           <Edit className="mr-2 h-4 w-4" />
