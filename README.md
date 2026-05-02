@@ -1,31 +1,120 @@
-i18n-ready
+# Raman
 
-## 📁 Resume Storage & Auto-Cleanup Setup
+AI-assisted job search workspace built with Next.js, Supabase, and Gemini.
 
-This project uses **Supabase Storage** to handle resume uploads. To optimize storage usage and comply with data privacy (GDPR), we implement a temporary upload folder with an automated cleanup policy.
+Raman helps users:
+- upload and analyze resumes
+- analyze job descriptions against a chosen resume
+- track job applications with status and notes
+- view AI-generated insights for both resumes and jobs
 
-### 1\. Storage Configuration
+## Features
 
-1.  Go to the **Supabase Dashboard** -> **Storage**.
-2.  Create a new bucket named cvs.
-3.  Set the bucket to **Private** (Ensures only authorized users/AI can access files).
-4.  Allowed file types: application/pdf.
+- **Resume pipeline**
+  - upload PDF resume to Supabase Storage
+  - run AI extraction and scoring
+  - save analyzed resume record to database
+- **Job pipeline**
+  - add a job manually (or enrich fields via AI analysis)
+  - generate match score, strengths/gaps, missing keywords, and action plan
+  - track application status and notes
+- **Dashboard UX**
+  - paginated and filterable job list
+  - resume list with delete + secure download
+  - localized UI with `next-intl` (currently `en`)
+- **Security**
+  - Supabase auth-required routes
+  - user-scoped database and storage access patterns
+  - server actions for privileged operations
 
-### 2\. Database Extensions
+## Tech Stack
 
-To enable automated cleanup of orphaned files, you must enable the pg_cron extension. Run the following in the **SQL Editor**:
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling/UI:** Tailwind CSS v4, Base UI primitives, Lucide icons
+- **Data fetching:** TanStack React Query
+- **State:** Zustand (job creation flow)
+- **Backend services:** Supabase (Auth, Postgres, Storage)
+- **AI:** Google Gemini via `@google/generative-ai`
+- **Validation:** Zod
+- **i18n:** next-intl
+
+## Project Structure
+
+```text
+src/
+  app/
+    (auth)/login
+    (dashboard)/
+      jobs/
+      resumes/
+  actions/              # Server actions (auth, jobs, resumes, AI)
+  hooks/queries/        # React Query hooks for actions
+  store/                # Zustand stores
+  components/
+    ui/                 # Design system primitives
+    shared/             # Shared app components + AI cards
+  lib/
+    supabase/           # Browser/server Supabase clients
+messages/
+  en.json               # Translations
+```
+
+## Prerequisites
+
+- Node.js 20+
+- npm 10+
+- Supabase project
+- Google AI API key (Gemini)
+
+## Environment Variables
+
+Create `.env.local` in the project root:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_publishable_key
+AI_API_KEY=your_google_ai_api_key
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Available Scripts
+
+- `npm run dev` - start development server
+- `npm run build` - production build
+- `npm run start` - run production server
+- `npm run lint` - run ESLint
+
+## Supabase Setup
+
+### 1) Storage bucket
+
+Create a private bucket named `cvs`:
+- allowed file type: `application/pdf`
+
+Raman uses this path convention:
+- `cvs/{user_id}/pending/` - temporary uploads
+- `cvs/{user_id}/processed/` - finalized resumes
+
+### 2) Enable cron extension
+
+Run in Supabase SQL editor:
 
 ```sql
--- Enable the cron extension
 CREATE EXTENSION IF NOT EXISTS pg_cron;
-
--- Grant usage to the postgres user
 GRANT USAGE ON SCHEMA cron TO postgres;
 ```
 
-### 3\. Automated Cleanup Policy (Lifecycle)
+### 3) Auto-clean pending uploads
 
-We use a background job to delete files in the pending/ directory that are older than 24 hours. This prevents the storage from filling up with abandoned uploads. Run this in the **SQL Editor**:
+Deletes files older than 24h in `pending/`:
 
 ```sql
 SELECT cron.schedule(
@@ -34,32 +123,65 @@ SELECT cron.schedule(
   $$
   DELETE FROM storage.objects
   WHERE bucket_id = 'cvs'
-  AND name LIKE '%/pending/%'
-  AND created_at < NOW() - INTERVAL '1 day';
+    AND name LIKE '%/pending/%'
+    AND created_at < NOW() - INTERVAL '1 day';
   $$
 );
 ```
 
-### 4\. Row Level Security (RLS) Policies
+### 4) Storage RLS policy
 
-To ensure strict data isolation, users can only access files within their own {user_id} directory.
-
-### Unified Access Policy
-- **Operations:** SELECT, INSERT, DELETE
-- **Target Roles:** authenticated
-- **Definition**
+Scope storage access to authenticated user folder:
 
 ```sql
 (bucket_id = 'cvs'::text)
 AND (auth.uid() = (storage.foldername(name))[1]::uuid)
 ```
 
-### 5\. Implementation Workflow
+Recommended operations: `SELECT`, `INSERT`, `DELETE` for role `authenticated`.
 
-Files are organized by User ID to ensure strict isolation:
+## Authentication and Route Protection
 
-- `cvs/{user_id}/pending/`: Temporary uploads (auto-deleted after 24h).
-- `cvs/{user_id}/processed/`: Confirmed resumes.
+- Session refresh + route protection is handled in `src/proxy.ts`.
+- Unauthenticated users are redirected to `/login`.
+- Server actions that require auth use `getSessionUser()` and fail fast on missing user.
 
-> Note:
-> Any file remaining in pending/ after 24 hours is automatically purged by the database cron job
+## Data Flow Overview
+
+### Resume flow
+1. Upload PDF to `cvs/{user}/pending/...`
+2. `analyzeResumeAction` reads file and sends it to Gemini
+3. `addResumeAction` stores analysis and moves file to `processed/`
+4. Query hooks invalidate and refresh UI
+
+### Job flow
+1. Fill job form (Zustand-backed)
+2. Optional AI match via `JobMatchAction`
+3. `addJobAction` saves job + analysis
+4. `updateJobAction` updates only `status` and `notes`
+
+## Internationalization
+
+- Messages live in `messages/*.json`
+- `next-intl` request config reads locale from cookie (`locale`), default `en`
+- Current repository ships with English messages only
+
+## Notes for Contributors
+
+- Use existing query hooks in `src/hooks/queries` for server action integration.
+- Keep server-side input/output validation with Zod in actions.
+- Preserve user-scoped access for all database/storage operations.
+- Prefer adding translation keys over hardcoded UI strings.
+
+## Deployment
+
+Raman can be deployed on any Node-compatible platform (e.g., Vercel).
+
+Before deploying:
+- set all environment variables
+- ensure Supabase bucket + RLS policies are in place
+- run `npm run build` locally to verify production readiness
+
+## License
+
+No license file is included yet. Add one before publishing publicly if you want to define usage permissions.
