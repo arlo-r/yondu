@@ -113,8 +113,10 @@
       },
       "toggleTheme": "Toggle theme",
       "applicationsChart": {
-        "title": "Applications over time",
-        "description": "Last 8 weeks · {total} applications · {interviews} interviews"
+        "title": "Application Trends",
+        "description": "You have made {total} applications and reached {interviews} interviews so far.",
+        "applications": "Applications",
+        "interviews": "Interviews"
       },
       "stats": {
         "applications": "Applications",

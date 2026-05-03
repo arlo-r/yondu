@@ -6,6 +6,7 @@ import { StatsSkeleton } from "./_components/stats-skeleton"
 import { Stats } from "./_components/stats";
 import { ContentSkeleton } from "./_components/content-skeleton";
 import { MatchInsights } from "./_components/match-insights";
+import { ApplicationsChart } from "./_components/applications-chart";
 export default function Dashboard() {
   const t = useTranslations("Pages.dashboard")
   return (
@@ -20,6 +21,10 @@ export default function Dashboard() {
         </Suspense>
         <Suspense fallback={<ContentSkeleton />}>
           <MatchInsights />
+        </Suspense>
+
+        <Suspense fallback={<ContentSkeleton />}>
+          <ApplicationsChart />
         </Suspense>
       </main>
     </>
