@@ -156,3 +156,18 @@ export async function getStatusFunnelAction() {
     error: null,
   };
 }
+
+export async function getRecentActivityAction() {
+  const { supabase, user } = await getSessionUser();
+
+  const { data, error } = await supabase
+    .from("job")
+    .select("id, title, company_name, platform, status, updated_at")
+    .eq("user_id", user.id)
+    .order("updated_at", { ascending: false })
+    .limit(7);
+
+  if (error) throw error;
+
+  return { data, error: null };
+}

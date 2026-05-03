@@ -1,7 +1,12 @@
 "use client"
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
-  getDashboardStatsAction, getAiInsightsAction, getUpcomingInterviewsAction, getApplicationsTimelineAction, getStatusFunnelAction
+  getDashboardStatsAction,
+  getAiInsightsAction,
+  getUpcomingInterviewsAction,
+  getApplicationsTimelineAction,
+  getStatusFunnelAction,
+  getRecentActivityAction
 } from "@/actions/analytics";
 
 const DASHBOARD_STALE_TIME = 5 * 60 * 1000;
@@ -43,5 +48,13 @@ export function useStatusFunnel() {
     queryKey: ["status-funnel"],
     queryFn: () => getStatusFunnelAction(),
     staleTime: DASHBOARD_STALE_TIME,
+  });
+}
+
+export function useRecentActivity() {
+  return useSuspenseQuery({
+    queryKey: ["recent-activity"],
+    queryFn: () => getRecentActivityAction(),
+    staleTime: 2 * 60 * 1000, // ۲ دقیقه برای فعالیت‌های اخیر کافی است
   });
 }
