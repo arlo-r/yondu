@@ -1,3 +1,5 @@
+"use client"
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/shared/page-header";
 import { Suspense } from "react";
 import { StatsSkeleton } from "./_components/stats-skeleton"
@@ -5,12 +7,12 @@ import { Stats } from "./_components/stats";
 import { ContentSkeleton } from "./_components/content-skeleton";
 import { MatchInsights } from "./_components/match-insights";
 export default function Dashboard() {
-
+  const t = useTranslations("Pages.dashboard")
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        subtitle="Welcome back — here's how your search is going."
+        title={t("header.title")}
+        subtitle={t("header.subtitle")}
       />
       <main className="mx-auto space-y-6">
         <Suspense fallback={<StatsSkeleton />}>

@@ -107,6 +107,10 @@
       "registerNotice": "Registration is restricted. Please contact your system administrator."
     },
     "dashboard": {
+      "header": {
+        "title": "Dashboard",
+        "subtitle": "Welcome back — here's how your search is going."
+      },
       "toggleTheme": "Toggle theme",
       "applicationsChart": {
         "title": "Applications over time",
