@@ -7,14 +7,6 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { APPLICATION_STATUS } from "@/constants/application-status";
 
-const STATUS_COLORS: Record<string, string> = {
-  saved: "bg-slate-400",
-  applied: "bg-blue-500",
-  interviewing: "bg-amber-500",
-  offered: "bg-emerald-500",
-  rejected: "bg-rose-500",
-  withdrawn: "bg-gray-500",
-};
 
 export function StatusFunnel() {
   const t = useTranslations("Common");
@@ -35,12 +27,11 @@ export function StatusFunnel() {
         {APPLICATION_STATUS.map((status) => {
           const count = counts[status.value] || 0;
           const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
-          const colorClass = STATUS_COLORS[status.value] || "bg-primary";
 
           return (
             <div key={status.value} className="space-y-1.5">
               <div className="flex items-center justify-between text-sm">
-                <span className={`${colorClass} font-medium text-foreground`}>
+                <span className={`font-medium text-foreground`}>
                   {t(status.label)}
                 </span>
                 <span className="text-muted-foreground tabular-nums">

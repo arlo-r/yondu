@@ -21,7 +21,9 @@ export function ApplicationDescription({
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col h-[calc(100%-8rem)]">
-        {description}
+        <div className="whitespace-pre-line leading-relaxed">
+          {description}
+        </div>
       </CardContent>
     </Card>
   );

@@ -142,6 +142,16 @@
       "statusFunnel": {
         "title": "Application Funnel",
         "description": "How your applications progress through stages"
+      },
+      "recentActivity": {
+        "title": "Recent Activity",
+        "description": "Your latest applications and status updates",
+        "noActivity": "No recent activity found"
+      },
+      "upcomingInterviews": {
+        "title": "Upcoming Interviews",
+        "scheduledCount": "{count} scheduled sessions",
+        "empty": "No interviews scheduled at the moment."
       }
     },
     "addResumePage": {
