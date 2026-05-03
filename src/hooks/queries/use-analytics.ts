@@ -1,6 +1,7 @@
+"use client"
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
-  getDashboardStatsAction, getAiInsightsAction, getUpcomingInterviewsAction, getApplicationsTimelineAction
+  getDashboardStatsAction, getAiInsightsAction, getUpcomingInterviewsAction, getApplicationsTimelineAction, getStatusFunnelAction
 } from "@/actions/analytics";
 
 const DASHBOARD_STALE_TIME = 5 * 60 * 1000;
@@ -33,6 +34,14 @@ export function useApplicationsTimeline() {
   return useSuspenseQuery({
     queryKey: ["applications-timeline"],
     queryFn: () => getApplicationsTimelineAction(),
+    staleTime: DASHBOARD_STALE_TIME,
+  });
+}
+
+export function useStatusFunnel() {
+  return useSuspenseQuery({
+    queryKey: ["status-funnel"],
+    queryFn: () => getStatusFunnelAction(),
     staleTime: DASHBOARD_STALE_TIME,
   });
 }

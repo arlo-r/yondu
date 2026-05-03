@@ -132,3 +132,27 @@ export async function getApplicationsTimelineAction(): Promise<ActionResponse<an
     return { data: null, error: t("fetchError") };
   }
 }
+
+export async function getStatusFunnelAction() {
+  const { supabase, user } = await getSessionUser();
+
+  const { data, error } = await supabase
+    .from("job")
+    .select("status")
+    .eq("user_id", user.id);
+
+  if (error) throw error;
+
+  const counts = data.reduce((acc: Record<string, number>, job) => {
+    acc[job.status] = (acc[job.status] || 0) + 1;
+    return acc;
+  }, {});
+
+  return {
+    data: {
+      counts,
+      total: data.length,
+    },
+    error: null,
+  };
+}
