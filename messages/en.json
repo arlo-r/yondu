@@ -107,8 +107,23 @@
       "registerNotice": "Registration is restricted. Please contact your system administrator."
     },
     "dashboard": {
-      "hi": "Hello World!",
-      "toggleTheme": "Toggle theme"
+      "toggleTheme": "Toggle theme",
+      "applicationsChart": {
+        "title": "Applications over time",
+        "description": "Last 8 weeks · {total} applications · {interviews} interviews"
+      },
+      "stats": {
+        "applications": "Applications",
+        "interviews": "Interviews",
+        "offers": "Offers",
+        "rejections": "Rejections",
+        "responseRate": "Response Rate",
+        "recentActivity": "Recent activity",
+        "scheduled": "In progress",
+        "keepGoing": "Keep going!",
+        "learningOpportunity": "Review feedback",
+        "marketBenchmark": "vs market avg"
+      }
     },
     "addResumePage": {
       "headerTitle": "Upload Resume",
