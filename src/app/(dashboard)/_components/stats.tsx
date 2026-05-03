@@ -2,7 +2,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { StatCard } from "./statCard";
+import { StatCard } from "./stat-card";
 import { Briefcase, CalendarCheck, Trophy, XCircle, Percent } from "lucide-react";
 import { useDashboardStats } from "@/hooks/queries/use-analytics";
 
@@ -17,7 +17,7 @@ export function Stats() {
     const responseRate = data?.data?.responseRate ?? 0;
 
     return (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <>
             <StatCard
                 label={t("applications")}
                 value={total}
@@ -58,6 +58,6 @@ export function Stats() {
                 icon={Percent}
                 accent="warning"
             />
-        </section>
+        </>
     );
 }

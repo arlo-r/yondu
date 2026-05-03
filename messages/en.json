@@ -123,6 +123,15 @@
         "keepGoing": "Keep going!",
         "learningOpportunity": "Review feedback",
         "marketBenchmark": "vs market avg"
+      },
+      "insights": {
+        "title": "Match Score Insights",
+        "description": "AI analysis across your job applications",
+        "averageScore": "Average match score",
+        "topStrengths": "Top strengths",
+        "recurringGaps": "Recurring gaps",
+        "noData": "Analyze more jobs to see insights",
+        "missingKeywords": "Missing keywords"
       }
     },
     "addResumePage": {
