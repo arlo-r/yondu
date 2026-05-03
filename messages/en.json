@@ -138,6 +138,10 @@
         "recurringGaps": "Recurring gaps",
         "noData": "Analyze more jobs to see insights",
         "missingKeywords": "Missing keywords"
+      },
+      "statusFunnel": {
+        "title": "Application Funnel",
+        "description": "How your applications progress through stages"
       }
     },
     "addResumePage": {

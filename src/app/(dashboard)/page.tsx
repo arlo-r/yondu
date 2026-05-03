@@ -7,6 +7,8 @@ import { Stats } from "./_components/stats";
 import { ContentSkeleton } from "./_components/content-skeleton";
 import { MatchInsights } from "./_components/match-insights";
 import { ApplicationsChart } from "./_components/applications-chart";
+import { StatusFunnel } from "./_components/status-funnel";
+
 export default function Dashboard() {
   const t = useTranslations("Pages.dashboard")
   return (
@@ -25,6 +27,9 @@ export default function Dashboard() {
 
         <Suspense fallback={<ContentSkeleton />}>
           <ApplicationsChart />
+        </Suspense>
+        <Suspense fallback={<ContentSkeleton />}>
+          <StatusFunnel />
         </Suspense>
       </main>
     </>
