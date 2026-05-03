@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
-  getDashboardStatsAction, getAiInsightsAction
+  getDashboardStatsAction, getAiInsightsAction, getUpcomingInterviewsAction, getApplicationsTimelineAction
 } from "@/actions/analytics";
 
 const DASHBOARD_STALE_TIME = 5 * 60 * 1000;
@@ -17,6 +17,22 @@ export function useAiInsights() {
   return useSuspenseQuery({
     queryKey: ["ai-insights"],
     queryFn: () => getAiInsightsAction(),
+    staleTime: DASHBOARD_STALE_TIME,
+  });
+}
+
+export function useUpcomingInterviews() {
+  return useSuspenseQuery({
+    queryKey: ["upcoming-interviews"],
+    queryFn: () => getUpcomingInterviewsAction(),
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useApplicationsTimeline() {
+  return useSuspenseQuery({
+    queryKey: ["applications-timeline"],
+    queryFn: () => getApplicationsTimelineAction(),
     staleTime: DASHBOARD_STALE_TIME,
   });
 }
