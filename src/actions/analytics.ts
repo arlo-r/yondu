@@ -78,3 +78,57 @@ export async function getAiInsightsAction(): Promise<ActionResponse<any>> {
     return { data: null, error: t("fetchError") };
   }
 }
+
+export async function getUpcomingInterviewsAction(): Promise<ActionResponse<any[]>> {
+  const { user, supabase } = await getSessionUser();
+  const t = await getTranslations("Common.errors");
+
+  try {
+    const { data, error } = await supabase
+      .from("job")
+      .select("id, title, company_name, location, interview_date")
+      .eq("user_id", user.id)
+      .eq("status", "interviewing")
+      .gte("interview_date", new Date().toISOString())
+      .order("interview_date", { ascending: true })
+      .limit(5);
+
+    if (error) throw error;
+    return { data: data || [], error: null };
+  } catch (err) {
+    return { data: null, error: t("fetchError") };
+  }
+}
+
+export async function getApplicationsTimelineAction(): Promise<ActionResponse<any[]>> {
+  const { user, supabase } = await getSessionUser();
+  const t = await getTranslations("Common.errors");
+
+  try {
+    const eightWeeksAgo = new Date();
+    eightWeeksAgo.setDate(eightWeeksAgo.getDate() - 56);
+
+    const { data, error } = await supabase
+      .from("job")
+      .select("applied_at")
+      .eq("user_id", user.id)
+      .gte("applied_at", eightWeeksAgo.toISOString());
+
+    if (error) throw error;
+
+    const timelineMap: Record<string, number> = {};
+    data.forEach(job => {
+      const date = new Date(job.applied_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      timelineMap[date] = (timelineMap[date] || 0) + 1;
+    });
+
+    const timelineData = Object.entries(timelineMap).map(([date, count]) => ({
+      date,
+      count
+    }));
+
+    return { data: timelineData, error: null };
+  } catch (err) {
+    return { data: null, error: t("fetchError") };
+  }
+}
