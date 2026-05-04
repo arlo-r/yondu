@@ -1,10 +1,6 @@
-"use client"
 import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/shared/page-header";
-import { Suspense } from "react";
-import { StatsSkeleton } from "./_components/stats-skeleton"
 import { Stats } from "./_components/stats";
-import { ContentSkeleton } from "./_components/content-skeleton";
 import { MatchInsights } from "./_components/match-insights";
 import { ApplicationsChart } from "./_components/applications-chart";
 import { StatusFunnel } from "./_components/status-funnel";
@@ -21,37 +17,25 @@ export default function Dashboard() {
       />
       <main className="mx-auto space-y-6">
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <Suspense fallback={<StatsSkeleton />}>
-            <Stats />
-          </Suspense>
+          <Stats />
         </section>
 
         <section className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <Suspense fallback={<ContentSkeleton />}>
-              <ApplicationsChart />
-            </Suspense>
+            <ApplicationsChart />
           </div>
-          <Suspense fallback={<ContentSkeleton />}>
-            <StatusFunnel />
-          </Suspense>
+          <StatusFunnel />
         </section>
 
         <section className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <Suspense fallback={<ContentSkeleton />}>
-              <MatchInsights />
-            </Suspense>
+            <MatchInsights />
           </div>
-          <Suspense fallback={<ContentSkeleton />}>
-            <UpcomingInterviews />
-          </Suspense>
+          <UpcomingInterviews />
         </section>
 
         <section>
-          <Suspense fallback={<ContentSkeleton />}>
-            <RecentActivity />
-          </Suspense>
+          <RecentActivity />
         </section>
       </main>
     </>

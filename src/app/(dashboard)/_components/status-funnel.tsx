@@ -6,12 +6,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { APPLICATION_STATUS } from "@/constants/application-status";
+import { ContentSkeleton } from "./content-skeleton";
 
 
 export function StatusFunnel() {
   const t = useTranslations("Common");
   const d = useTranslations("Pages.dashboard.statusFunnel");
-  const { data } = useStatusFunnel();
+  const { data, isLoading } = useStatusFunnel();
+  if (isLoading) {
+    return <ContentSkeleton />
+  }
 
 
   const counts = data?.data?.counts || {};

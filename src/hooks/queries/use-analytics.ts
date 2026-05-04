@@ -1,5 +1,5 @@
 "use client"
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   getDashboardStatsAction,
   getAiInsightsAction,
@@ -12,7 +12,7 @@ import {
 const DASHBOARD_STALE_TIME = 5 * 60 * 1000;
 
 export function useDashboardStats() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["dashboard-stats"],
     queryFn: () => getDashboardStatsAction(),
     staleTime: DASHBOARD_STALE_TIME,
@@ -20,7 +20,7 @@ export function useDashboardStats() {
 }
 
 export function useAiInsights() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["ai-insights"],
     queryFn: () => getAiInsightsAction(),
     staleTime: DASHBOARD_STALE_TIME,
@@ -28,7 +28,7 @@ export function useAiInsights() {
 }
 
 export function useUpcomingInterviews() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["upcoming-interviews"],
     queryFn: () => getUpcomingInterviewsAction(),
     staleTime: 2 * 60 * 1000,
@@ -36,7 +36,7 @@ export function useUpcomingInterviews() {
 }
 
 export function useApplicationsTimeline() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["applications-timeline"],
     queryFn: () => getApplicationsTimelineAction(),
     staleTime: DASHBOARD_STALE_TIME,
@@ -44,7 +44,7 @@ export function useApplicationsTimeline() {
 }
 
 export function useStatusFunnel() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["status-funnel"],
     queryFn: () => getStatusFunnelAction(),
     staleTime: DASHBOARD_STALE_TIME,
@@ -52,7 +52,7 @@ export function useStatusFunnel() {
 }
 
 export function useRecentActivity() {
-  return useSuspenseQuery({
+  return useQuery({
     queryKey: ["recent-activity"],
     queryFn: () => getRecentActivityAction(),
     staleTime: 2 * 60 * 1000, // ۲ دقیقه برای فعالیت‌های اخیر کافی است

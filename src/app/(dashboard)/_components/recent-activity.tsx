@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { APPLICATION_STATUS } from "@/constants/application-status";
+import { ContentSkeleton } from "./content-skeleton";
 
 const statusStyles: Record<string, string> = {
   saved: "bg-slate-500/10 text-slate-600 border-slate-200",
@@ -20,7 +21,11 @@ const statusStyles: Record<string, string> = {
 export function RecentActivity() {
   const tc = useTranslations("Common");
   const t = useTranslations("Pages.dashboard.recentActivity");
-  const { data } = useRecentActivity();
+  const { data, isLoading } = useRecentActivity();
+
+  if (isLoading) {
+    return <ContentSkeleton />
+  }
 
 
   const activities = data?.data || [];
@@ -45,8 +50,8 @@ export function RecentActivity() {
                       {job.company_name} · {job.platform}
                     </p>
                   </div>
-                  <Badge 
-                    variant="outline" 
+                  <Badge
+                    variant="outline"
                     className={cn("font-normal px-2 py-0 h-5 text-[10px]", statusStyles[job.status])}
                   >
                     {statusConfig ? tc(statusConfig.label) : job.status}

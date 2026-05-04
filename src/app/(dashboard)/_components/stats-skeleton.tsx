@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 
 export function StatsSkeleton() {
     return (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <>
             {Array.from({ length: 5 }).map((_, i) => (
                 <Card key={i} className="p-6 overflow-hidden">
                     <div className="flex items-center justify-between space-y-0 ">
@@ -15,6 +15,6 @@ export function StatsSkeleton() {
                     </div>
                 </Card>
             ))}
-        </section>
+        </>
     );
 }

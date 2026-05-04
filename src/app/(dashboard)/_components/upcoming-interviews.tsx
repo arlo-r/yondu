@@ -6,12 +6,15 @@ import { Calendar, Building2 } from "lucide-react";
 import { useUpcomingInterviews } from "@/hooks/queries/use-analytics";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ContentSkeleton } from "./content-skeleton";
 
 export function UpcomingInterviews() {
   const t = useTranslations("Pages.dashboard.upcomingInterviews");
-  const { data } = useUpcomingInterviews();
+  const { data, isLoading } = useUpcomingInterviews();
 
-
+  if (isLoading) {
+    return <ContentSkeleton />
+  }
   const interviews = data?.data || [];
 
   return (

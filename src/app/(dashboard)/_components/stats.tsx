@@ -5,10 +5,14 @@ import { useTranslations } from "next-intl";
 import { StatCard } from "./stat-card";
 import { Briefcase, CalendarCheck, Trophy, XCircle, Percent } from "lucide-react";
 import { useDashboardStats } from "@/hooks/queries/use-analytics";
+import { StatsSkeleton } from "./stats-skeleton";
 
 export function Stats() {
     const t = useTranslations("Pages.dashboard.stats");
-    const { data } = useDashboardStats();
+    const { data, isLoading } = useDashboardStats();
+    if (isLoading) {
+        return <StatsSkeleton />
+    }
 
     const total = data?.data?.total ?? 0;
     const interviews = data?.data?.interviews ?? 0;

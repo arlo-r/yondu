@@ -4,11 +4,14 @@ import { useTranslations } from "next-intl";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApplicationsTimeline } from "@/hooks/queries/use-analytics";
+import { ContentSkeleton } from "./content-skeleton";
 
 export function ApplicationsChart() {
   const t = useTranslations("Pages.dashboard.applicationsChart");
   const { data: timelineData, isLoading } = useApplicationsTimeline();
-
+  if (isLoading) {
+    return <ContentSkeleton />
+  }
   const chartData = timelineData?.data || [];
 
   const totalApps = chartData.reduce((sum, item) => sum + (item.applications || 0), 0);
@@ -45,19 +48,19 @@ export function ApplicationsChart() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-              <XAxis 
-                dataKey="date" 
-                stroke="hsl(var(--muted-foreground))" 
-                fontSize={12} 
-                tickLine={false} 
-                axisLine={false} 
+              <XAxis
+                dataKey="date"
+                stroke="hsl(var(--muted-foreground))"
+                fontSize={12}
+                tickLine={false}
+                axisLine={false}
               />
-              <YAxis 
-                stroke="hsl(var(--muted-foreground))" 
-                fontSize={12} 
-                tickLine={false} 
-                axisLine={false} 
-                width={32} 
+              <YAxis
+                stroke="hsl(var(--muted-foreground))"
+                fontSize={12}
+                tickLine={false}
+                axisLine={false}
+                width={32}
               />
               <Tooltip
                 contentStyle={{
@@ -69,20 +72,20 @@ export function ApplicationsChart() {
                 }}
                 cursor={{ stroke: "hsl(var(--border))", strokeWidth: 1 }}
               />
-              <Area 
-                type="monotone" 
-                dataKey="applications" 
-                stroke="hsl(var(--primary))" 
-                strokeWidth={2} 
-                fill="url(#apps)" 
+              <Area
+                type="monotone"
+                dataKey="applications"
+                stroke="hsl(var(--primary))"
+                strokeWidth={2}
+                fill="url(#apps)"
                 name={t("applications")}
               />
-              <Area 
-                type="monotone" 
-                dataKey="interviews" 
-                stroke="hsl(var(--info))" 
-                strokeWidth={2} 
-                fill="url(#ints)" 
+              <Area
+                type="monotone"
+                dataKey="interviews"
+                stroke="hsl(var(--info))"
+                strokeWidth={2}
+                fill="url(#ints)"
                 name={t("interviews")}
               />
             </AreaChart>

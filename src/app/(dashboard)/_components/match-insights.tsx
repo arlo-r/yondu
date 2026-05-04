@@ -5,11 +5,14 @@ import { useAiInsights } from "@/hooks/queries/use-analytics";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Sparkles, TrendingUp, AlertCircle } from "lucide-react";
+import { ContentSkeleton } from "./content-skeleton";
 
 export function MatchInsights() {
   const t = useTranslations("Pages.dashboard.insights");
-  const { data } = useAiInsights();
-
+  const { data, isLoading } = useAiInsights();
+  if (isLoading) {
+    return <ContentSkeleton />
+  }
   if (!data?.data) return <></>;
 
   const { avgMatchScore, topStrengths, recurringGaps } = data.data;
