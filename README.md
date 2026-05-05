@@ -1,186 +1,111 @@
-# Raman
+# Yondu 🏹
 
-AI-assisted job search workspace built with Next.js, Supabase, and Gemini.
+AI-assisted job search workspace built with Next.js, Supabase, and Google Gemini.  
+Yondu acts as your "Yaka Arrow" in the job market—precisely targeting the right opportunities through AI-driven analysis.
 
-Raman helps users:
-- upload and analyze resumes
-- analyze job descriptions against a chosen resume
-- track job applications with status and notes
-- view AI-generated insights for both resumes and jobs
+Yondu helps users:
+- **Analyze Resumes:** Deep-dive into PDF resumes using LLMs.
+- **Job Matching:** Compare job descriptions against specific resumes to find gaps.
+- **Track Lifecycle:** Manage the entire job application pipeline in one dashboard.
+- **AI Insights:** Generate actionable plans and missing keywords for every application.
 
 ## Features
 
-- **Resume pipeline**
-  - upload PDF resume to Supabase Storage
-  - run AI extraction and scoring
-  - save analyzed resume record to database
-- **Job pipeline**
-  - add a job manually (or enrich fields via AI analysis)
-  - generate match score, strengths/gaps, missing keywords, and action plan
-  - track application status and notes
+- **Resume Pipeline**
+  - Secure PDF uploads to Supabase Storage.
+  - Automated AI extraction, scoring, and data persistence.
+- **Job Pipeline**
+  - Manual entry or AI-powered enrichment from raw descriptions.
+  - Match scoring, SWOT-style strengths/gaps analysis, and "Action Plans".
 - **Dashboard UX**
-  - paginated and filterable job list
-  - resume list with delete + secure download
-  - localized UI with `next-intl` (currently `en`)
+  - High-performance filtered job lists and resume management.
+  - Localized UI ready for global use (built with `next-intl`).
 - **Security**
-  - Supabase auth-required routes
-  - user-scoped database and storage access patterns
-  - server actions for privileged operations
+  - Strict Row Level Security (RLS) for user-scoped data.
+  - Server Actions with robust validation for all privileged operations.
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
-- **Styling/UI:** Tailwind CSS v4, Base UI primitives, Lucide icons
+- **Styling/UI:** Tailwind CSS v4, Shadcn UI, Coss UI, Lucide icons
 - **Data fetching:** TanStack React Query
-- **State:** Zustand (job creation flow)
-- **Backend services:** Supabase (Auth, Postgres, Storage)
-- **AI:** Google Gemini via `@google/generative-ai`
+- **State Management:** Zustand
+- **Backend:** Supabase (Auth, Postgres, Storage)
+- **AI Engine:** Google Gemini via `@google/generative-ai`
 - **Validation:** Zod
 - **i18n:** next-intl
-
-## Project Structure
-
-```text
-src/
-  app/
-    (auth)/login
-    (dashboard)/
-      jobs/
-      resumes/
-  actions/              # Server actions (auth, jobs, resumes, AI)
-  hooks/queries/        # React Query hooks for actions
-  store/                # Zustand stores
-  components/
-    ui/                 # Design system primitives
-    shared/             # Shared app components + AI cards
-  lib/
-    supabase/           # Browser/server Supabase clients
-messages/
-  en.json               # Translations
-```
 
 ## Prerequisites
 
 - Node.js 20+
-- npm 10+
-- Supabase project
+- Docker Desktop (Required for Supabase CLI migrations)
+- Supabase Project
 - Google AI API key (Gemini)
 
 ## Environment Variables
 
-Create `.env.local` in the project root:
+Create a `.env` file in the project root:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_publishable_key
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 AI_API_KEY=your_google_ai_api_key
 ```
 
-## Getting Started
+# Getting Started
 
+## Install dependencies
 ```bash
 npm install
+```
+
+## Database Setup (Supabase CLI)
+Link your local environment to your remote project and push the schema:
+
+```bash
+npx supabase link --project-ref your-project-id
+npx supabase db push
+```
+
+## Run the development server
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+---
 
-## Available Scripts
+# Database & Storage Configuration
 
-- `npm run dev` - start development server
-- `npm run build` - production build
-- `npm run start` - run production server
-- `npm run lint` - run ESLint
+Yondu automates most of the setup through migrations, but ensure the following are active:
 
-## Supabase Setup
+- **Storage Bucket**: Create a private bucket named `cvs`.
+- **Extensions**: The project requires `pg_cron` for automated cleanup of the `pending/ upload` folder. This is included in the provided migrations.
+- **RLS Policies**: Access is strictly limited to the owner of the data using `auth.uid()`.
 
-### 1) Storage bucket
+---
 
-Create a private bucket named `cvs`:
-- allowed file type: `application/pdf`
+# Data Flow Overview
 
-Raman uses this path convention:
-- `cvs/{user_id}/pending/` - temporary uploads
-- `cvs/{user_id}/processed/` - finalized resumes
+## Resume Flow
 
-### 2) Enable cron extension
+1. Upload PDF to `cvs/{user}/pending/`
+2. `analyzeResumeAction` processes the file through Gemini
+3. `addResumeAction` saves the JSON analysis and moves the file to `processed/`
 
-Run in Supabase SQL editor:
+## Job Flow
 
-```sql
-CREATE EXTENSION IF NOT EXISTS pg_cron;
-GRANT USAGE ON SCHEMA cron TO postgres;
-```
+- Job data is managed via Zustand during the creation wizard
+- `JobMatchAction` triggers a comparison between a specific job and a selected resume
+- Application status and notes are tracked in the dashboard
 
-### 3) Auto-clean pending uploads
+---
 
-Deletes files older than 24h in `pending/`:
+# Internationalization
 
-```sql
-SELECT cron.schedule(
-  'clear-pending-uploads',
-  '0 0 * * *',
-  $$
-  DELETE FROM storage.objects
-  WHERE bucket_id = 'cvs'
-    AND name LIKE '%/pending/%'
-    AND created_at < NOW() - INTERVAL '1 day';
-  $$
-);
-```
+- **Current locale**: English (`en`)
+- **Translation files**: `messages/*.json`
+- Configured via `next-intl` to support future locales (e.g., German `de`)
 
-### 4) Storage RLS policy
-
-Scope storage access to authenticated user folder:
-
-```sql
-(bucket_id = 'cvs'::text)
-AND (auth.uid() = (storage.foldername(name))[1]::uuid)
-```
-
-Recommended operations: `SELECT`, `INSERT`, `DELETE` for role `authenticated`.
-
-## Authentication and Route Protection
-
-- Session refresh + route protection is handled in `src/proxy.ts`.
-- Unauthenticated users are redirected to `/login`.
-- Server actions that require auth use `getSessionUser()` and fail fast on missing user.
-
-## Data Flow Overview
-
-### Resume flow
-1. Upload PDF to `cvs/{user}/pending/...`
-2. `analyzeResumeAction` reads file and sends it to Gemini
-3. `addResumeAction` stores analysis and moves file to `processed/`
-4. Query hooks invalidate and refresh UI
-
-### Job flow
-1. Fill job form (Zustand-backed)
-2. Optional AI match via `JobMatchAction`
-3. `addJobAction` saves job + analysis
-4. `updateJobAction` updates only `status` and `notes`
-
-## Internationalization
-
-- Messages live in `messages/*.json`
-- `next-intl` request config reads locale from cookie (`locale`), default `en`
-- Current repository ships with English messages only
-
-## Notes for Contributors
-
-- Use existing query hooks in `src/hooks/queries` for server action integration.
-- Keep server-side input/output validation with Zod in actions.
-- Preserve user-scoped access for all database/storage operations.
-- Prefer adding translation keys over hardcoded UI strings.
-
-## Deployment
-
-Raman can be deployed on any Node-compatible platform (e.g., Vercel).
-
-Before deploying:
-- set all environment variables
-- ensure Supabase bucket + RLS policies are in place
-- run `npm run build` locally to verify production readiness
 
 ## License 🏹
 
