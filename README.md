@@ -182,6 +182,7 @@ Before deploying:
 - ensure Supabase bucket + RLS policies are in place
 - run `npm run build` locally to verify production readiness
 
-## License
+## License 🏹
 
-No license file is included yet. Add one before publishing publicly if you want to define usage permissions.
+Yondu is open-source software licensed under the [MIT License](LICENSE). 
+Feel free to use it, just keep the arrow pointing in the right direction!
