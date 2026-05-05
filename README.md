@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/demo.gif" alt="Yondu Project Demo" style="width: 100%; max-width: 100%;">
+</p>
+
 # Yondu 🏹
 
 AI-assisted job search workspace built with Next.js, Supabase, and Google Gemini.  
