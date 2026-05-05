@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Raman",
+  title: "Yondu",
   description: "A centralized dashboard for managing the job search lifecycle",
 };
 

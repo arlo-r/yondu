@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { EllipsisVertical } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { LogoutButton } from "@/components/shared/logout-button";
@@ -53,18 +54,20 @@ export function Header() {
               </SheetContent>
             </Sheet>
           </div>
-
           <Link
             href="/"
             className="flex items-center gap-2 transition-opacity hover:opacity-90"
           >
-            <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-light text-xl italic">
-                A
-              </span>
+            <div className="relative size-8">
+              <Image
+                src="/logo.png"
+                alt="Logo"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
           </Link>
-
           <nav className="hidden sm:flex items-center gap-1">
             {navItems.map((item) => {
               const isActive = pathname.startsWith(item.href);
